@@ -1,0 +1,28 @@
+import '../constants/app_strings.dart';
+
+const Map<String, String> en = {
+  AppStrings.appName: 'Bookaholic',
+  AppStrings.ok: 'OK',
+  AppStrings.cancel: 'Cancel',
+  AppStrings.retry: 'Retry',
+  AppStrings.loading: 'Loading...',
+  AppStrings.serverError: 'Could not connect to the server',
+  AppStrings.login: 'Log in',
+  AppStrings.register: 'Create account',
+  AppStrings.logout: 'Log out',
+  AppStrings.phone: 'Phone number',
+  AppStrings.password: 'Password',
+  AppStrings.confirmPassword: 'Confirm password',
+  AppStrings.fullName: 'Full name',
+  AppStrings.preparing: 'Preparing',
+  AppStrings.sent: 'Sent',
+  AppStrings.delivered: 'Received',
+  AppStrings.paid: 'Paid',
+  AppStrings.unpaid: 'Unpaid',
+  AppStrings.borrower: 'Borrower',
+  AppStrings.librarian: 'Librarian',
+  AppStrings.required: 'This field is required',
+  AppStrings.invalidPhone: 'Invalid phone number',
+  AppStrings.shortPassword: 'Password must be at least 6 characters',
+  AppStrings.passwordMismatch: 'Passwords do not match',
+};

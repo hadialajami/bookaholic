@@ -1,0 +1,37 @@
+class AppStrings {
+  AppStrings._();
+
+  // عام
+  static const String appName = 'app_name';
+  static const String ok = 'ok';
+  static const String cancel = 'cancel';
+  static const String retry = 'retry';
+  static const String loading = 'loading';
+  static const String serverError = 'server_error';
+
+  // الدخول والتسجيل
+  static const String login = 'login';
+  static const String register = 'register';
+  static const String logout = 'logout';
+  static const String phone = 'phone';
+  static const String password = 'password';
+  static const String confirmPassword = 'confirm_password';
+  static const String fullName = 'full_name';
+
+  // حالات الطلب والدفع
+  static const String preparing = 'preparing';
+  static const String sent = 'sent';
+  static const String delivered = 'delivered';
+  static const String paid = 'paid';
+  static const String unpaid = 'unpaid';
+
+  // الأدوار
+  static const String borrower = 'borrower';
+  static const String librarian = 'librarian';
+
+    // رسائل التحقق
+  static const String required = 'required';
+  static const String invalidPhone = 'invalid_phone';
+  static const String shortPassword = 'short_password';
+  static const String passwordMismatch = 'password_mismatch';
+}
