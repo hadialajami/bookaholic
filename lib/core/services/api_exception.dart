@@ -1,7 +1,8 @@
+
 class ApiException implements Exception {
-  final int? statusCode; 
+  final int? statusCode;
   final String message;
-  final Map<String, String> fieldErrors; 
+  final Map<String, List<String>> fieldErrors;
 
   const ApiException({
     this.statusCode,
@@ -12,7 +13,7 @@ class ApiException implements Exception {
   bool get isNetwork => statusCode == null;
   bool get isUnauthorized => statusCode == 401;
   bool get isForbidden => statusCode == 403;
-  bool get isConflict => statusCode == 409; 
+  bool get isConflict => statusCode == 409;
   bool get isValidation => statusCode == 422;
 
   @override
