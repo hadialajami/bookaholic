@@ -19,4 +19,7 @@ class AppColors {
   // رقاقات الدفع (عدّلها حسب التصميم)
   static const Color paidBg = Color(0xFFD5E6D2);
   static const Color unpaidBg = Color(0xFFF0D3CF);
+    // ألوان الـ Snackbar
+  static const Color snackErr = Color(0xFF5C1214);
+  static const Color snackInfo = Color(0xFF3A2426);
 }
