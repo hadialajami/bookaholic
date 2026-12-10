@@ -26,4 +26,6 @@ const Map<String, String> ar = {
   AppStrings.invalidPhone: 'رقم الهاتف غير صحيح',
   AppStrings.shortPassword: 'كلمة المرور 6 أحرف على الأقل',
   AppStrings.passwordMismatch: 'كلمتا المرور غير متطابقتين',
+    AppStrings.invalidQuantity: 'يجب أن تكون الكمية عدداً صحيحاً غير سالب',
+  AppStrings.invalidPrice: 'يجب أن يكون السعر رقماً غير سالب',
 };

@@ -34,4 +34,7 @@ class AppStrings {
   static const String invalidPhone = 'invalid_phone';
   static const String shortPassword = 'short_password';
   static const String passwordMismatch = 'password_mismatch';
+
+    static const String invalidQuantity = 'invalid_quantity';
+  static const String invalidPrice = 'invalid_price';
 }

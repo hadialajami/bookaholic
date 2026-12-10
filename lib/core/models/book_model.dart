@@ -39,7 +39,7 @@ class BookModel {
       categoryName: cat is Map
           ? (cat['name'] ?? cat['name_ar'] ?? '').toString()
           : (j['category_name'] ?? '').toString(),
-      quantity: int.tryParse(j['quantity']?.toString() ?? '0') ?? 0,
+      quantity: int.tryParse(j['quantity']?.toString() ?? '0') ??0,
       // الأرقام العشرية من Laravel بتجي نص أحياناً
       price: double.tryParse(j['price']?.toString() ?? '0') ?? 0,
       description: j['description']?.toString() ?? '',

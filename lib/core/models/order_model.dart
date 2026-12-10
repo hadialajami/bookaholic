@@ -15,7 +15,7 @@ class OrderModel {
   const OrderModel({
     required this.id,
     required this.userId,
-    this.userName,
+     required this.userName,
     required this.address,
     required this.paymentInfo,
     required this.status,

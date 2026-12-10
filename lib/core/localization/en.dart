@@ -25,4 +25,6 @@ const Map<String, String> en = {
   AppStrings.invalidPhone: 'Invalid phone number',
   AppStrings.shortPassword: 'Password must be at least 6 characters',
   AppStrings.passwordMismatch: 'Passwords do not match',
+    AppStrings.invalidQuantity: 'Quantity must be a non-negative whole number',
+  AppStrings.invalidPrice: 'Price must be a non-negative number',
 };
