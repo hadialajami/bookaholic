@@ -3,43 +3,42 @@ import '../constants/app_enums.dart';
 class UserModel {
   final int id;
   final String fullName;
-  final String phone;
+  final String phoneNu;
   final UserRole role;
-  final String? avatar;
+  final String? address;
 
   const UserModel({
     required this.id,
     required this.fullName,
-    required this.phone,
+    required this.phoneNu,
     required this.role,
-    this.avatar,
+    this.address,
   });
 
-  bool get isLibrarian => role == UserRole.librarian;
+  bool get isOwner => role == UserRole.owner;
 
   factory UserModel.fromJson(Map<String, dynamic> j) => UserModel(
         id: int.parse(j['id'].toString()),
-        fullName: j['full_name']?.toString() ?? '',
-        phone: j['phone']?.toString() ?? '',
+        fullName: j['fullName']?.toString() ?? '',
+        phoneNu: j['phoneNu']?.toString() ?? '',
         role: UserRole.fromString(j['role']?.toString() ?? ''),
-        avatar: j['avatar']?.toString(),
+        address: j['address']?.toString(),
       );
 
-  // لازم لنحفظ المستخدم بالتخزين المحلي
   Map<String, dynamic> toJson() => {
         'id': id,
-        'full_name': fullName,
-        'phone': phone,
+        'fullName': fullName,
+        'phoneNu': phoneNu,
         'role': role.apiValue,
-        'avatar': avatar,
+        'address': address,
       };
 
-  UserModel copyWith({String? fullName, String? phone, String? avatar}) =>
+  UserModel copyWith({String? fullName, String? phoneNu, String? address}) =>
       UserModel(
         id: id,
         fullName: fullName ?? this.fullName,
-        phone: phone ?? this.phone,
+        phoneNu: phoneNu ?? this.phoneNu,
         role: role,
-        avatar: avatar ?? this.avatar,
+        address: address ?? this.address,
       );
 }
