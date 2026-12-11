@@ -1,4 +1,3 @@
-import 'package:bookaholic/core/services/api_service.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../constants/api_constants.dart';
