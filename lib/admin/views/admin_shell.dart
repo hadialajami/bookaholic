@@ -8,6 +8,8 @@ import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/widgets/lang_toggle.dart';
 import '../controllers/admin_shell_controller.dart';
+import 'categories/categories_view.dart';
+import 'dashboard/dashboard_view.dart';
 
 class AdminShell extends GetView<AdminShellController> {
   const AdminShell({super.key});
@@ -33,6 +35,20 @@ class AdminShell extends GetView<AdminShellController> {
         ],
       ),
     );
+  }
+
+  /// الصفحة الظاهرة حسب العنصر المختار. الباقي مؤقتاً فاضي.
+  Widget _page(int i) {
+    switch (i) {
+      case 0:
+        return const DashboardView();
+      case 2:
+        return const CategoriesView();
+      default:
+        return Center(
+          child: Text(_nav[i].$2.tr, style: AppTextStyles.muted),
+        );
+    }
   }
 
   Widget _sidebar() => Container(
@@ -122,7 +138,7 @@ class AdminShell extends GetView<AdminShellController> {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
@@ -134,13 +150,7 @@ class AdminShell extends GetView<AdminShellController> {
                 ],
               ),
               const SizedBox(height: 24),
-              // مكان محتوى الصفحة، منبدله بالصفحات الحقيقية لاحقاً
-              Expanded(
-                child: Obx(() => Center(
-                      child: Text(_nav[controller.index.value].$2.tr,
-                          style: AppTextStyles.muted),
-                    )),
-              ),
+              Expanded(child: Obx(() => _page(controller.index.value))),
             ],
           ),
         ),
