@@ -85,4 +85,10 @@ class AppStrings {
   static const String deleteCategoryText = 'delete_category_text';
   static const String categorySaved = 'category_saved';
   static const String categoryDeleted = 'category_deleted';
+
+  // دخول المدير
+  static const String adminLoginTitle = 'admin_login_title';
+  static const String adminLoginSubtitle = 'admin_login_subtitle';
+  static const String adminLoginHint = 'admin_login_hint';
+  static const String notAdmin = 'not_admin';
 }

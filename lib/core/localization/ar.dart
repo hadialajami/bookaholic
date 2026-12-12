@@ -1,4 +1,3 @@
-
 import '../constants/app_strings.dart';
 
 const Map<String, String> ar = {
@@ -33,7 +32,8 @@ const Map<String, String> ar = {
   AppStrings.newAccount: 'إنشاء حساب جديد',
   AppStrings.haveAccount: 'لديك حساب بالفعل؟',
   AppStrings.loginHint: 'سنرسل لك رمز تحقق مكوّناً من 4 أرقام عبر رسالة نصية.',
-  AppStrings.registerHint: 'سنتحقق من رقمك برمز يصلك عبر رسالة نصية قبل إنشاء الحساب.',
+  AppStrings.registerHint:
+      'سنتحقق من رقمك برمز يصلك عبر رسالة نصية قبل إنشاء الحساب.',
   AppStrings.sendFailed: 'تعذّر إرسال الرمز، تحقق من رقم الهاتف',
   AppStrings.adminPanel: 'لوحة تحكم المدير',
   AppStrings.libraryManager: 'مدير المكتبة',
@@ -44,7 +44,7 @@ const Map<String, String> ar = {
   AppStrings.navBorrowers: 'المستعيرون',
   AppStrings.navReports: 'التقارير',
 
-    AppStrings.save: 'حفظ',
+  AppStrings.save: 'حفظ',
   AppStrings.delete: 'حذف',
   AppStrings.viewAll: 'عرض الكل',
   AppStrings.statTotalBooks: 'إجمالي الكتب',
@@ -75,4 +75,9 @@ const Map<String, String> ar = {
   AppStrings.deleteCategoryText: 'هل تريد فعلاً حذف هذا التصنيف؟',
   AppStrings.categorySaved: 'تم حفظ التصنيف',
   AppStrings.categoryDeleted: 'تم حذف التصنيف',
+  AppStrings.adminLoginTitle: 'تسجيل دخول المدير',
+  AppStrings.adminLoginSubtitle:
+      'أدخل بيانات حسابك لإدارة الكتب والطلبات والمخزون.',
+  AppStrings.adminLoginHint: 'الوصول متاح لحسابات المدير فقط.',
+  AppStrings.notAdmin: 'هذا الحساب غير مخوّل للدخول كمدير',
 };

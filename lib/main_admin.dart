@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'admin/controllers/admin_categories_controller.dart';
 import 'admin/controllers/admin_shell_controller.dart';
 import 'admin/controllers/dashboard_controller.dart';
-import 'admin/views/admin_shell.dart';
+import 'admin/routes/admin_pages.dart';
+import 'core/constants/app_routes.dart';
 import 'core/localization/app_translations.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/services/storage_service.dart';
@@ -43,7 +44,8 @@ class AdminApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('ar'), Locale('en')],
-      home: const AdminShell(),
+      initialRoute: AppRoutes.adminLogin,
+      getPages: AdminPages.pages,
     );
   }
 }

@@ -75,4 +75,9 @@ const Map<String, String> en = {
   AppStrings.deleteCategoryText: 'Do you really want to delete this category?',
   AppStrings.categorySaved: 'Category saved',
   AppStrings.categoryDeleted: 'Category deleted',
+  AppStrings.adminLoginTitle: 'Admin login',
+  AppStrings.adminLoginSubtitle:
+      'Enter your account details to manage books, requests and stock.',
+  AppStrings.adminLoginHint: 'Access is for admin accounts only.',
+  AppStrings.notAdmin: 'This account is not authorized to sign in as admin',
 };
