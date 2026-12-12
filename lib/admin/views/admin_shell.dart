@@ -1,0 +1,169 @@
+import 'package:bookaholic/admin/views/widgets/sidebar.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../core/constants/app_assets.dart';
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_sizes.dart';
+import '../../core/constants/app_strings.dart';
+import '../../core/constants/app_text_styles.dart';
+import '../../core/widgets/lang_toggle.dart';
+import '../controllers/admin_shell_controller.dart';
+
+class AdminShell extends GetView<AdminShellController> {
+  const AdminShell({super.key});
+
+  // (أيقونة، مفتاح النص): الترتيب نفسه بالتصميم
+  static const _nav = [
+    (Icons.grid_view_rounded, AppStrings.navDashboard),
+    (Icons.menu_book_outlined, AppStrings.navBooks),
+    (Icons.sell_outlined, AppStrings.navCategories),
+    (Icons.receipt_long_outlined, AppStrings.navRequests),
+    (Icons.people_outline_rounded, AppStrings.navBorrowers),
+    (Icons.bar_chart_rounded, AppStrings.navReports),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // أول عنصر بالـ Row بيطلع يمين بالعربي ويسار بالإنجليزي تلقائياً
+      body: Row(
+        children: [
+          _sidebar(),
+          _content(),
+        ],
+      ),
+    );
+  }
+
+  Widget _sidebar() => Container(
+        width: 260,
+        color: AppColors.deep,
+        padding: const EdgeInsets.all(AppSizes.pad),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _brand(),
+            const SizedBox(height: 28),
+            Obx(() => Column(
+                  children: [
+                    for (var i = 0; i < _nav.length; i++)
+                      SidebarItem(
+                        label: _nav[i].$2.tr,
+                        icon: _nav[i].$1,
+                        active: controller.index.value == i,
+                        badge: i == 3 ? controller.pendingCount.value : 0,
+                        onTap: () => controller.go(i),
+                      ),
+                  ],
+                )),
+            const Spacer(),
+            const LangToggle(color: AppColors.cream),
+            const SizedBox(height: 12),
+            _userCard(),
+          ],
+        ),
+      );
+
+  Widget _brand() => Row(
+        children: [
+          Image.asset(
+            AppAssets.logo,
+            width: 44,
+            errorBuilder: (_, _, _) => const Icon(Icons.menu_book_rounded,
+                size: 40, color: AppColors.cream),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(AppStrings.appName.tr,
+                    style: AppTextStyles.wordmark.copyWith(fontSize: 26)),
+                Text(AppStrings.adminPanel.tr,
+                    style: AppTextStyles.muted.copyWith(
+                        color: AppColors.cream.withValues(alpha: 0.7),
+                        fontSize: 12)),
+              ],
+            ),
+          ),
+        ],
+      );
+
+  Widget _userCard() => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.burgundy.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            const CircleAvatar(
+              backgroundColor: AppColors.cream,
+              foregroundColor: AppColors.deep,
+              child: Icon(Icons.person_outline_rounded),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(AppStrings.libraryManager.tr,
+                  style: AppTextStyles.body.copyWith(
+                      color: AppColors.cream, fontWeight: FontWeight.w700)),
+            ),
+            IconButton(
+              icon: const Icon(Icons.logout_rounded, color: AppColors.cream),
+              onPressed: () {
+                // TODO: تأكيد تسجيل الخروج، بعد ما يجهز auth_service
+              },
+            ),
+          ],
+        ),
+      );
+
+  Widget _content() => Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Obx(() => Text(_nav[controller.index.value].$2.tr,
+                        style: AppTextStyles.h2.copyWith(fontSize: 28))),
+                  ),
+                  _bell(),
+                ],
+              ),
+              const SizedBox(height: 24),
+              // مكان محتوى الصفحة، منبدله بالصفحات الحقيقية لاحقاً
+              Expanded(
+                child: Obx(() => Center(
+                      child: Text(_nav[controller.index.value].$2.tr,
+                          style: AppTextStyles.muted),
+                    )),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _bell() => Obx(() => Badge(
+        isLabelVisible: controller.unreadCount.value > 0,
+        label: Text('${controller.unreadCount.value}'),
+        backgroundColor: AppColors.burgundy,
+        child: Material(
+          color: AppColors.sand,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () {
+              // TODO: قائمة الإشعارات
+            },
+            child: const Padding(
+              padding: EdgeInsets.all(12),
+              child: Icon(Icons.notifications_none_rounded,
+                  color: AppColors.burgundy),
+            ),
+          ),
+        ),
+      ));
+}
