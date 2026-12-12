@@ -1,8 +1,10 @@
 class ApiConstants {
   ApiConstants._();
 
-  // ===== عنوان السيرفر (اللابتوب) =====
-  // غيّر هذين السطرين فقط عند تغيّر الشبكة. (الملف مشترك: اتفقا من يعدّله)
+  // التشغيل: flutter run --dart-define=API_HOST=192.168.1.5
+  //  - محاكي أندرويد:        API_HOST=10.0.2.2
+  //  - جهاز حقيقي:           API_HOST=<IP اللابتوب من ipconfig>
+  //  - لوحة المدير (ويب):    API_HOST=127.0.0.1
   static const String serverHost =
       String.fromEnvironment('API_HOST', defaultValue: '192.168.1.5');
   static const String serverPort =
@@ -15,42 +17,36 @@ class ApiConstants {
 
   static const String tokenKey = 'token';
   static const String userKey = 'user';
-  static const String langKey = 'lang'; 
+  static const String langKey = 'lang';
 
+  // الحسابات
   static const String register = '/auth/register';
   static const String login = '/auth/login';
   static const String logout = '/auth/logout';
   static const String profile = '/profile';
 
+  // التصنيفات
   static const String categories = '/categories';
+  static String category(int id) => '/categories/$id';
+  static String booksByCategory(int id) => '/categories/$id/books';
+
+  // الكتب
   static const String books = '/books';
   static String book(int id) => '/books/$id';
-static String booksByCategory(int id) =>
-    '/categories/$id/books';
-  static const String searchBooks = '/search/books';
+  static const String searchBooks = '/search/books'; // ?search=
 
-
+  // المفضلة
   static const String favorites = '/favorites';
   static const String favoritesToggle = '/favorites/toggle';
 
+  // TODO: غير موجودة بدليل الباك بعد
   static const String orders = '/orders';
-static const String myOrders = '/orders/my';
+  static const String myOrders = '/orders/my';
   static String orderStatus(int id) => '/orders/$id/status';
   static const String adminOrders = '/admin/orders';
   static String adminOrderPayment(int id) => '/admin/orders/$id/payment';
-
   static const String notifications = '/notifications';
   static String notificationRead(int id) => '/notifications/$id/read';
-
-static const String reportBorrowed =
-    '/reports/borrowed-books';
-
-static const String reportSummary =
-    '/reports/orders-summary';
-    static const String updateProfile = '/profile';
-
-    static String updateBook(int id) => '/books/$id';
-
-static String deleteBook(int id) => '/books/$id';
-static String category(int id) => '/categories/$id';
+  static const String reportBorrowed = '/reports/borrowed-books';
+  static const String reportSummary = '/reports/orders-summary';
 }

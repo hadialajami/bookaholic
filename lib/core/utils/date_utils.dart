@@ -22,8 +22,9 @@ class DateHelper {
 
   static int daysLeft(DateTime d) =>
       DateTime(d.year, d.month, d.day).difference(today).inDays;
-
-
   static DateTime get minReturn => today.add(const Duration(days: 1));
-  static DateTime get maxReturn => today.add(const Duration(days: 30));
+
+  static const int maxBorrowDays = 14;
+  static DateTime get maxReturn =>
+      today.add(const Duration(days: maxBorrowDays));
 }

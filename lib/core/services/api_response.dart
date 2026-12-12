@@ -1,29 +1,38 @@
+/// شكل رد الباك دائماً:
+/// {
+///   "isDONE": true أو false,
+///   "letter": "رسالة",
+///   "data": ...
+/// }
 class ApiResponse {
-  final String? message;
-  final dynamic data; 
+  final bool isDone; // نجح الطلب؟
+  final String? letter; // الرسالة
+  final dynamic data; // البيانات (ممكن Map أو List أو null)
 
-  const ApiResponse({this.message, this.data});
+  ApiResponse({required this.isDone, this.letter, this.data});
 
-
+  // يحوّل الـ JSON القادم من الباك إلى ApiResponse
   factory ApiResponse.fromBody(dynamic body) {
-    if (body is Map<String, dynamic>) {
+    if (body is Map) {
       return ApiResponse(
-        message: body['message']?.toString(),
-        data: body.containsKey('data') ? body['data'] : body,
+        isDone: body['isDONE'] == true,
+        letter: body['letter']?.toString(),
+        data: body['data'],
       );
     }
-    return ApiResponse(data: body);
+    // رد غير متوقع
+    return ApiResponse(isDone: false, letter: null, data: null);
   }
 
-  Map<String, dynamic> get map =>
-      data is Map<String, dynamic> ? data as Map<String, dynamic> : {};
+  // إذا كانت data كائن واحد (مثل كتاب أو مستخدم)
+  Map<String, dynamic> get map {
+    if (data is Map) return Map<String, dynamic>.from(data as Map);
+    return {};
+  }
 
-
+  // إذا كانت data قائمة (مثل قائمة كتب)
   List get list {
     if (data is List) return data as List;
-    if (data is Map && (data as Map)['data'] is List) {
-      return (data as Map)['data'] as List;
-    }
     return [];
   }
 }

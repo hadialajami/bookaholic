@@ -17,7 +17,13 @@ class AppStrings {
   static const String password = 'password';
   static const String confirmPassword = 'confirm_password';
   static const String fullName = 'full_name';
-
+  static const String sendCode = 'send_code';
+  static const String noAccount = 'no_account';
+  static const String newAccount = 'new_account';
+  static const String haveAccount = 'have_account';
+  static const String loginHint = 'login_hint';
+  static const String registerHint = 'register_hint';
+  static const String sendFailed = 'send_failed';
   // حالات الطلب والدفع
   static const String preparing = 'preparing';
   static const String sent = 'sent';

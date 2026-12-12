@@ -1,14 +1,16 @@
 class BookModel {
   final int id;
-  final String title;
+  final String title; // bookName
   final String author;
-  final int categoryId;
-  final String categoryName;
+  final int categoryId; // bookType
+  final String categoryName; // type.typeName
   final int quantity;
   final double price;
-  final String description;
+  final String description; // details
+  final bool available; // isAvailable
   final String? coverUrl;
-  final bool isFavorite;
+  final int maxDays;
+  final bool isFavorite; // محلي: الباك لا يرجّعه
 
   const BookModel({
     required this.id,
@@ -19,34 +21,49 @@ class BookModel {
     required this.quantity,
     required this.price,
     required this.description,
+    required this.available,
     this.coverUrl,
+    this.maxDays = 14,
     this.isFavorite = false,
   });
 
-  bool get isAvailable => quantity > 0;
+  bool get isAvailable => available && quantity > 0;
 
   factory BookModel.fromJson(Map<String, dynamic> j) {
-    // الخادم ممكن يرجّع التصنيف كائن أو رقم، فنتعامل مع الحالتين
-    final cat = j['category'];
+    final type = j['type'];
+    final qty = int.tryParse(j['quantity']?.toString() ?? '0') ?? 0;
     return BookModel(
       id: int.parse(j['id'].toString()),
-      title: (j['name'] ?? j['title'] ?? '').toString(),
+      title: j['bookName']?.toString() ?? '',
       author: j['author']?.toString() ?? '',
       categoryId: int.tryParse(
-              (j['category_id'] ?? (cat is Map ? cat['id'] : cat) ?? '0')
-                  .toString()) ??
+              (j['bookType'] ?? (type is Map ? type['id'] : 0)).toString()) ??
           0,
-      categoryName: cat is Map
-          ? (cat['name'] ?? cat['name_ar'] ?? '').toString()
-          : (j['category_name'] ?? '').toString(),
-      quantity: int.tryParse(j['quantity']?.toString() ?? '0') ??0,
-      // الأرقام العشرية من Laravel بتجي نص أحياناً
+      categoryName: type is Map
+          ? (type['typeName'] ??
+                  type['ArabicType'] ??
+                  type['EnglishType'] ??
+                  '')
+              .toString()
+          : '',
+      quantity: qty,
       price: double.tryParse(j['price']?.toString() ?? '0') ?? 0,
-      description: j['description']?.toString() ?? '',
+      description: j['details']?.toString() ?? '',
+      available: j.containsKey('isAvailable')
+          ? (j['isAvailable'] == true || j['isAvailable'] == 1)
+          : qty > 0,
       coverUrl: j['cover_url']?.toString(),
-      isFavorite: j['is_favorite'] == true || j['is_favorite'] == 1,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'bookName': title,
+        'bookType': categoryId,
+        'author': author,
+        'quantity': quantity,
+        'price': price,
+        'details': description,
+      };
 
   BookModel copyWith({int? quantity, bool? isFavorite}) => BookModel(
         id: id,
@@ -57,7 +74,9 @@ class BookModel {
         quantity: quantity ?? this.quantity,
         price: price,
         description: description,
+        available: quantity != null ? quantity > 0 : available,
         coverUrl: coverUrl,
+        maxDays: maxDays,
         isFavorite: isFavorite ?? this.isFavorite,
       );
 }

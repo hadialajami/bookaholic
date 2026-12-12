@@ -56,17 +56,18 @@ enum PaymentStatus {
       this == PaymentStatus.paid ? AppColors.paidBg : AppColors.unpaidBg;
 }
 
+// قيم الباك: customer (مستعير) / owner (صاحب المكتبة)
 enum UserRole {
-  borrower('borrower'),
-  librarian('librarian');
+  customer('customer'),
+  owner('owner');
 
   final String apiValue;
   const UserRole(this.apiValue);
 
   static UserRole fromString(String v) => UserRole.values
-      .firstWhere((e) => e.apiValue == v, orElse: () => UserRole.borrower);
+      .firstWhere((e) => e.apiValue == v, orElse: () => UserRole.customer);
 
-  String get label => this == UserRole.librarian
+  String get label => this == UserRole.owner
       ? AppStrings.librarian.tr
       : AppStrings.borrower.tr;
 }

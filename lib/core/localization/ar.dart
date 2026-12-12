@@ -28,4 +28,11 @@ const Map<String, String> ar = {
   AppStrings.passwordMismatch: 'كلمتا المرور غير متطابقتين',
     AppStrings.invalidQuantity: 'يجب أن تكون الكمية عدداً صحيحاً غير سالب',
   AppStrings.invalidPrice: 'يجب أن يكون السعر رقماً غير سالب',
+  AppStrings.sendCode: 'إرسال رمز التحقق',
+  AppStrings.noAccount: 'ليس لديك حساب؟',
+  AppStrings.newAccount: 'إنشاء حساب جديد',
+  AppStrings.haveAccount: 'لديك حساب بالفعل؟',
+  AppStrings.loginHint: 'سنرسل لك رمز تحقق مكوّناً من 4 أرقام عبر رسالة نصية.',
+  AppStrings.registerHint: 'سنتحقق من رقمك برمز يصلك عبر رسالة نصية قبل إنشاء الحساب.',
+  AppStrings.sendFailed: 'تعذّر إرسال الرمز، تحقق من رقم الهاتف',
 };
