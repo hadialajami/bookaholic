@@ -16,7 +16,7 @@ class CategoryModel {
   }) : _typeName = typeName;
 
   String get name {
-    if (_typeName != null && _typeName!.isNotEmpty) return _typeName!;
+    if (_typeName != null && _typeName.isNotEmpty) return _typeName;
     final isAr = Get.locale?.languageCode == 'ar';
     final v = isAr ? arabicType : englishType;
     return v.isNotEmpty ? v : (arabicType.isNotEmpty ? arabicType : englishType);

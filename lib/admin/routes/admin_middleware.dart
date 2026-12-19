@@ -1,0 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../core/constants/app_routes.dart';
+import '../../core/services/storage_service.dart';
+
+class AdminMiddleware extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    final s = Get.find<StorageService>();
+    final isOwner = s.hasSession && (s.user?.isOwner ?? false);
+    return isOwner ? null : const RouteSettings(name: AppRoutes.adminLogin);
+  }
+}

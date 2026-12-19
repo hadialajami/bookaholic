@@ -53,4 +53,76 @@ class AppStrings {
   static const String navRequests = 'nav_requests';
   static const String navBorrowers = 'nav_borrowers';
   static const String navReports = 'nav_reports';
+    // المدير: لوحة المعلومات والتصنيفات
+  static const String save = 'save';
+  static const String delete = 'delete';
+  static const String viewAll = 'view_all';
+  static const String statTotalBooks = 'stat_total_books';
+  static const String statAvailableCopies = 'stat_available_copies';
+  static const String statNewOrders = 'stat_new_orders';
+  static const String statBorrowedNow = 'stat_borrowed_now';
+  static const String latestRequests = 'latest_requests';
+  static const String latestNotifications = 'latest_notifications';
+  static const String booksByCategory = 'books_by_category';
+  static const String colOrder = 'col_order';
+  static const String colBorrower = 'col_borrower';
+  static const String colBooks = 'col_books';
+  static const String colDate = 'col_date';
+  static const String colStatus = 'col_status';
+  static const String notifNewOrder = 'notif_new_order';
+  static const String notifFrom = 'notif_from';
+  static const String booksCount = 'books_count';
+  static const String noBooks = 'no_books';
+  static const String categoriesCount = 'categories_count';
+  static const String noCategories = 'no_categories';
+  static const String addCategory = 'add_category';
+  static const String editCategory = 'edit_category';
+  static const String categoryNameAr = 'category_name_ar';
+  static const String categoryNameEn = 'category_name_en';
+  static const String categoryExists = 'category_exists';
+  static const String categoryHasBooks = 'category_has_books';
+  static const String deleteCategoryTitle = 'delete_category_title';
+  static const String deleteCategoryText = 'delete_category_text';
+  static const String categorySaved = 'category_saved';
+  static const String categoryDeleted = 'category_deleted';
+
+  // دخول المدير
+  static const String adminLoginTitle = 'admin_login_title';
+  static const String adminLoginSubtitle = 'admin_login_subtitle';
+  static const String adminLoginHint = 'admin_login_hint';
+  static const String notAdmin = 'not_admin';
+
+    static const String logoutConfirmTitle = 'logout_confirm_title';
+  static const String logoutConfirmText = 'logout_confirm_text';
+
+    // إدارة الكتب
+  static const String booksInLibrary = 'books_in_library';
+  static const String searchBooksHint = 'search_books_hint';
+  static const String filterAll = 'filter_all';
+  static const String addBook = 'add_book';
+  static const String editBook = 'edit_book';
+  static const String colBook = 'col_book';
+  static const String colCategory = 'col_category';
+  static const String colQuantity = 'col_quantity';
+  static const String colPrice = 'col_price';
+  static const String colActions = 'col_actions';
+  static const String inStock = 'in_stock';
+  static const String outOfStock = 'out_of_stock';
+  static const String bookName = 'book_name';
+  static const String bookAuthor = 'book_author';
+  static const String bookCategory = 'book_category';
+  static const String bookQuantity = 'book_quantity';
+  static const String bookPrice = 'book_price';
+  static const String bookDescription = 'book_description';
+  static const String saveBook = 'save_book';
+  static const String bookNameRequired = 'book_name_required';
+  static const String authorRequired = 'author_required';
+  static const String categoryRequired = 'category_required';
+  static const String descriptionRequired = 'description_required';
+  static const String bookSaved = 'book_saved';
+  static const String bookDeleted = 'book_deleted';
+  static const String deleteBookTitle = 'delete_book_title';
+  static const String deleteBookText = 'delete_book_text';
+
+  
 }
