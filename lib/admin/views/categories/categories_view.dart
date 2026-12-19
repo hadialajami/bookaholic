@@ -31,8 +31,9 @@ class CategoriesView extends GetView<AdminCategoriesController> {
             children: [
               Expanded(
                 child: Text(
-                  AppStrings.categoriesCount
-                      .trParams({'n': '${controller.items.length}'}),
+                  AppStrings.categoriesCount.trParams({
+                    'n': '${controller.items.length}',
+                  }),
                   style: AppTextStyles.muted,
                 ),
               ),
@@ -56,11 +57,11 @@ class CategoriesView extends GetView<AdminCategoriesController> {
                 : GridView.builder(
                     gridDelegate:
                         const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 380,
-                      mainAxisExtent: 104,
-                      crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
-                    ),
+                          maxCrossAxisExtent: 380,
+                          mainAxisExtent: 104,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                        ),
                     itemCount: controller.items.length,
                     itemBuilder: (_, i) => _card(controller.items[i]),
                   ),
@@ -92,10 +93,12 @@ class CategoriesView extends GetView<AdminCategoriesController> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(c.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.title),
+                Text(
+                  c.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.title,
+                ),
                 Text(
                   count == 0
                       ? AppStrings.noBooks.tr
@@ -105,11 +108,12 @@ class CategoriesView extends GetView<AdminCategoriesController> {
               ],
             ),
           ),
-          _iconBtn(Icons.edit_outlined, AppColors.sand, AppColors.burgundy,
-              () => _openForm(c)),
-          const SizedBox(width: 8),
-          _iconBtn(Icons.delete_outline_rounded, AppColors.unpaidBg,
-              AppColors.error, () => controller.delete(c)),
+          _iconBtn(
+            Icons.edit_outlined,
+            AppColors.sand,
+            AppColors.burgundy,
+            () => _openForm(c),
+          ),
         ],
       ),
     );

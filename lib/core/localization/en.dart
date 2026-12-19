@@ -80,4 +80,6 @@ const Map<String, String> en = {
       'Enter your account details to manage books, requests and stock.',
   AppStrings.adminLoginHint: 'Access is for admin accounts only.',
   AppStrings.notAdmin: 'This account is not authorized to sign in as admin',
+  AppStrings.logoutConfirmTitle: 'Are you sure you want to log out?',
+  AppStrings.logoutConfirmText: 'You will need to log in again to access the dashboard.',
 };

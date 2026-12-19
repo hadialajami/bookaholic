@@ -80,4 +80,6 @@ const Map<String, String> ar = {
       'أدخل بيانات حسابك لإدارة الكتب والطلبات والمخزون.',
   AppStrings.adminLoginHint: 'الوصول متاح لحسابات المدير فقط.',
   AppStrings.notAdmin: 'هذا الحساب غير مخوّل للدخول كمدير',
+  AppStrings.logoutConfirmTitle: 'هل أنت متأكد من تسجيل الخروج؟',
+  AppStrings.logoutConfirmText: 'ستحتاج إلى تسجيل الدخول مجدداً للوصول إلى لوحة التحكم.',
 };

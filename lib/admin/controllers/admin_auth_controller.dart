@@ -1,9 +1,13 @@
+import 'package:bookaholic/admin/services/admin_auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/constants/app_routes.dart';
+import '../../core/services/api_exception.dart';
 import '../../core/utils/validators.dart';
 
 class AdminAuthController extends GetxController {
+  final AdminAuthService _auth = Get.find<AdminAuthService>();
+
   final TextEditingController phoneCtrl = TextEditingController();
   final TextEditingController passCtrl = TextEditingController();
 
@@ -12,6 +16,8 @@ class AdminAuthController extends GetxController {
   final RxnString passError = RxnString();
 
   Future<void> login() async {
+    if (isLoading.value) return;
+
     // 1) تحقق محلي من الحقول
     phoneError.value = Validators.phone(phoneCtrl.text);
     passError.value = Validators.password(passCtrl.text);
@@ -19,13 +25,18 @@ class AdminAuthController extends GetxController {
 
     isLoading.value = true;
     try {
-      // TODO: استدعاء auth_service تبع المدير: login(phone, password)
-      // بعد الرد: إذا الدور مو owner:
-      //   passError.value = AppStrings.notAdmin.tr;  ثم logout() وreturn
-      // وإذا الخادم رجّع خطأ بيانات: اعرضه تحت حقل كلمة المرور.
-
-      await Future.delayed(const Duration(milliseconds: 600)); // مؤقت
+      // الباك بيستقبل الرقم بصيغة 0912345678 (10 خانات)
+      final phone = '0${Validators.normalizePhone(phoneCtrl.text)}';
+      await _auth.login(phone, passCtrl.text);
       Get.offAllNamed(AppRoutes.adminDashboard);
+    } on ApiException catch (e) {
+      // أخطاء الحقول من الباك (422)
+      phoneError.value = e.fieldError('phoneNu');
+      passError.value = e.fieldError('passcode');
+      // أي خطأ تاني (بيانات غلط، مو مدير، حساب مو مفعل، انقطاع...)
+      if (phoneError.value == null && passError.value == null) {
+        passError.value = e.message;
+      }
     } finally {
       isLoading.value = false;
     }

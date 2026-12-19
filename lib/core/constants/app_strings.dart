@@ -91,4 +91,7 @@ class AppStrings {
   static const String adminLoginSubtitle = 'admin_login_subtitle';
   static const String adminLoginHint = 'admin_login_hint';
   static const String notAdmin = 'not_admin';
+
+    static const String logoutConfirmTitle = 'logout_confirm_title';
+  static const String logoutConfirmText = 'logout_confirm_text';
 }

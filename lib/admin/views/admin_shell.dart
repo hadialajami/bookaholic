@@ -126,9 +126,7 @@ class AdminShell extends GetView<AdminShellController> {
             ),
             IconButton(
               icon: const Icon(Icons.logout_rounded, color: AppColors.cream),
-              onPressed: () {
-                // TODO: تأكيد تسجيل الخروج، بعد ما يجهز auth_service
-              },
+              onPressed: controller.logout,
             ),
           ],
         ),

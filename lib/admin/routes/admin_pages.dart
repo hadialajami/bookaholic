@@ -3,6 +3,7 @@ import '../../core/constants/app_routes.dart';
 import '../controllers/admin_auth_controller.dart';
 import '../views/admin_shell.dart';
 import '../views/auth/admin_login_view.dart';
+import 'admin_middleware.dart';
 
 class AdminPages {
   AdminPages._();
@@ -19,6 +20,7 @@ class AdminPages {
     GetPage(
       name: AppRoutes.adminDashboard,
       page: () => const AdminShell(),
+      middlewares: [AdminMiddleware()],
       transition: Transition.fadeIn,
     ),
   ];

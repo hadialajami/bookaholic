@@ -1,3 +1,4 @@
+import 'package:bookaholic/admin/services/admin_auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
@@ -8,14 +9,19 @@ import 'admin/routes/admin_pages.dart';
 import 'core/constants/app_routes.dart';
 import 'core/localization/app_translations.dart';
 import 'core/localization/locale_controller.dart';
+import 'core/services/api_service.dart';
+import 'core/services/dio_client.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // الخدمات اللي LangToggle والترجمة بيحتاجوها
-  await Get.putAsync(() => StorageService().init());
+  // الخدمات المشتركة: الترتيب مهم (ApiService بيحتاج DioClient)
+  final storage = await Get.putAsync(() => StorageService().init());
+  Get.put(DioClient().init());
+  Get.put(ApiService());
+  Get.put(AdminAuthService());
   Get.put(LocaleController());
 
   // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
@@ -23,11 +29,16 @@ Future<void> main() async {
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => AdminCategoriesController());
 
-  runApp(const AdminApp());
+  // إذا فيه جلسة مدير محفوظة، ندخل على اللوحة مباشرة
+  final isOwner = storage.hasSession && (storage.user?.isOwner ?? false);
+  runApp(AdminApp(
+    initialRoute: isOwner ? AppRoutes.adminDashboard : AppRoutes.adminLogin,
+  ));
 }
 
 class AdminApp extends StatelessWidget {
-  const AdminApp({super.key});
+  final String initialRoute;
+  const AdminApp({super.key, required this.initialRoute});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +55,7 @@ class AdminApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('ar'), Locale('en')],
-      initialRoute: AppRoutes.adminLogin,
+      initialRoute: initialRoute,
       getPages: AdminPages.pages,
     );
   }
