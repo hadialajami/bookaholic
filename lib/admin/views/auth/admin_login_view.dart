@@ -24,36 +24,51 @@ class AdminLoginView extends GetView<AdminAuthController> {
     );
   }
 
+  // ===== اللوحة الداكنة: الصورة + الاسم + العنوان الفرعي =====
   Widget _brandPanel() => Expanded(
         child: Container(
           color: AppColors.authBg,
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  AppAssets.logo,
-                  width: 300,
-                  errorBuilder: (_, _, _) => const Icon(
-                      Icons.menu_book_rounded,
-                      size: 120,
-                      color: AppColors.cream),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth;
+              // الأحجام بتتناسب مع عرض اللوحة (قريبة من التصميم)
+              final imageWidth = (w * 0.45).clamp(140.0, 280.0).toDouble();
+              final nameSize = (w * 0.11).clamp(32.0, 56.0).toDouble();
+
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      AppAssets.loginBook,
+                      width: imageWidth,
+                      errorBuilder: (_, error, _) {
+                        // يطبع السبب الحقيقي بـ Debug Console
+                        debugPrint('تعذر تحميل الصورة: $error');
+                        return const Icon(Icons.menu_book_rounded,
+                            size: 120, color: AppColors.cream);
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    Text(AppStrings.appName.tr,
+                        style:
+                            AppTextStyles.wordmark.copyWith(fontSize: nameSize)),
+                    const SizedBox(height: 8),
+                    Text(
+                      AppStrings.adminPanel.tr,
+                      style: AppTextStyles.body.copyWith(
+                          color: AppColors.cream.withValues(alpha: 0.8),
+                          fontSize: 14),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                Text(AppStrings.appName.tr,
-                    style: AppTextStyles.wordmark.copyWith(fontSize: 56)),
-                const SizedBox(height: 8),
-                Text(
-                  AppStrings.adminPanel.tr,
-                  style: AppTextStyles.body.copyWith(
-                      color: AppColors.cream.withValues(alpha: 0.8)),
-                ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       );
 
+  // ===== نموذج الدخول =====
   Widget _form() => Expanded(
         child: Center(
           child: SingleChildScrollView(
@@ -65,25 +80,32 @@ class AdminLoginView extends GetView<AdminAuthController> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(AppStrings.adminLoginTitle.tr,
-                      style: AppTextStyles.h2.copyWith(fontSize: 30)),
+                      style: AppTextStyles.h2.copyWith(fontSize: 26)),
                   const SizedBox(height: 8),
                   Text(AppStrings.adminLoginSubtitle.tr,
                       style: AppTextStyles.muted),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 28),
                   Obx(() => AppTextField(
                         label: AppStrings.phone.tr,
+                        hint: '0912345678',
                         controller: controller.phoneCtrl,
                         errorText: controller.phoneError.value,
                         keyboardType: TextInputType.phone,
                         ltr: true,
+                        prefix: const Icon(Icons.phone_outlined,
+                            size: 20, color: AppColors.muted),
                         onChanged: (_) => controller.clearErrors(),
                       )),
                   const SizedBox(height: 20),
                   Obx(() => AppTextField(
                         label: AppStrings.password.tr,
+                        hint: '••••••••',
                         controller: controller.passCtrl,
                         errorText: controller.passError.value,
                         obscure: true,
+                        ltr: true,
+                        prefix: const Icon(Icons.lock_outline_rounded,
+                            size: 20, color: AppColors.muted),
                         onChanged: (_) => controller.clearErrors(),
                       )),
                   const SizedBox(height: 28),

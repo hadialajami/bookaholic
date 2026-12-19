@@ -81,7 +81,7 @@ class AdminShell extends GetView<AdminShellController> {
   Widget _brand() => Row(
     children: [
       Image.asset(
-        AppAssets.logo,
+        AppAssets.loginBook,
         width: 44,
         errorBuilder: (_, _, _) => const Icon(
           Icons.menu_book_rounded,
