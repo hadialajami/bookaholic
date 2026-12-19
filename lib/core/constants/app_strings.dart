@@ -43,4 +43,14 @@ class AppStrings {
 
     static const String invalidQuantity = 'invalid_quantity';
   static const String invalidPrice = 'invalid_price';
+
+    // لوحة المدير
+  static const String adminPanel = 'admin_panel';
+  static const String libraryManager = 'library_manager';
+  static const String navDashboard = 'nav_dashboard';
+  static const String navBooks = 'nav_books';
+  static const String navCategories = 'nav_categories';
+  static const String navRequests = 'nav_requests';
+  static const String navBorrowers = 'nav_borrowers';
+  static const String navReports = 'nav_reports';
 }
