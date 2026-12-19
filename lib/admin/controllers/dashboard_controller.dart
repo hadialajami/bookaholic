@@ -1,4 +1,4 @@
-import 'package:bookaholic/admin/services/admin_book_service.dart';
+import 'package:bookaholic/admin/services/book_service.dart';
 import 'package:bookaholic/admin/services/admin_category_service.dart';
 import 'package:get/get.dart';
 import '../../core/constants/app_enums.dart';

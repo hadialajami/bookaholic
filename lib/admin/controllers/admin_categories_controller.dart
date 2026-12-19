@@ -1,4 +1,4 @@
-import 'package:bookaholic/admin/services/admin_book_service.dart';
+import 'package:bookaholic/admin/services/book_service.dart';
 import 'package:bookaholic/admin/services/admin_category_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

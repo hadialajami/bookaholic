@@ -10,6 +10,7 @@ import '../../core/widgets/lang_toggle.dart';
 import '../controllers/admin_shell_controller.dart';
 import 'categories/categories_view.dart';
 import 'dashboard/dashboard_view.dart';
+import 'books/books_view.dart';
 
 class AdminShell extends GetView<AdminShellController> {
   const AdminShell({super.key});
@@ -28,12 +29,7 @@ class AdminShell extends GetView<AdminShellController> {
   Widget build(BuildContext context) {
     return Scaffold(
       // أول عنصر بالـ Row بيطلع يمين بالعربي ويسار بالإنجليزي تلقائياً
-      body: Row(
-        children: [
-          _sidebar(),
-          _content(),
-        ],
-      ),
+      body: Row(children: [_sidebar(), _content()]),
     );
   }
 
@@ -42,136 +38,158 @@ class AdminShell extends GetView<AdminShellController> {
     switch (i) {
       case 0:
         return const DashboardView();
+      case 1:
+        return const BooksView();
       case 2:
         return const CategoriesView();
       default:
-        return Center(
-          child: Text(_nav[i].$2.tr, style: AppTextStyles.muted),
-        );
+        return Center(child: Text(_nav[i].$2.tr, style: AppTextStyles.muted));
     }
   }
 
   Widget _sidebar() => Container(
-        width: 260,
-        color: AppColors.deep,
-        padding: const EdgeInsets.all(AppSizes.pad),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _brand(),
-            const SizedBox(height: 28),
-            Obx(() => Column(
-                  children: [
-                    for (var i = 0; i < _nav.length; i++)
-                      SidebarItem(
-                        label: _nav[i].$2.tr,
-                        icon: _nav[i].$1,
-                        active: controller.index.value == i,
-                        badge: i == 3 ? controller.pendingCount.value : 0,
-                        onTap: () => controller.go(i),
-                      ),
-                  ],
-                )),
-            const Spacer(),
-            const LangToggle(color: AppColors.cream),
-            const SizedBox(height: 12),
-            _userCard(),
-          ],
-        ),
-      );
-
-  Widget _brand() => Row(
-        children: [
-          Image.asset(
-            AppAssets.logo,
-            width: 44,
-            errorBuilder: (_, _, _) => const Icon(Icons.menu_book_rounded,
-                size: 40, color: AppColors.cream),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(AppStrings.appName.tr,
-                    style: AppTextStyles.wordmark.copyWith(fontSize: 26)),
-                Text(AppStrings.adminPanel.tr,
-                    style: AppTextStyles.muted.copyWith(
-                        color: AppColors.cream.withValues(alpha: 0.7),
-                        fontSize: 12)),
-              ],
-            ),
-          ),
-        ],
-      );
-
-  Widget _userCard() => Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: AppColors.burgundy.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: [
-            const CircleAvatar(
-              backgroundColor: AppColors.cream,
-              foregroundColor: AppColors.deep,
-              child: Icon(Icons.person_outline_rounded),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(AppStrings.libraryManager.tr,
-                  style: AppTextStyles.body.copyWith(
-                      color: AppColors.cream, fontWeight: FontWeight.w700)),
-            ),
-            IconButton(
-              icon: const Icon(Icons.logout_rounded, color: AppColors.cream),
-              onPressed: controller.logout,
-            ),
-          ],
-        ),
-      );
-
-  Widget _content() => Expanded(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    width: 260,
+    color: AppColors.deep,
+    padding: const EdgeInsets.all(AppSizes.pad),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _brand(),
+        const SizedBox(height: 28),
+        Obx(
+          () => Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Obx(() => Text(_nav[controller.index.value].$2.tr,
-                        style: AppTextStyles.h2.copyWith(fontSize: 28))),
-                  ),
-                  _bell(),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Expanded(child: Obx(() => _page(controller.index.value))),
+              for (var i = 0; i < _nav.length; i++)
+                SidebarItem(
+                  label: _nav[i].$2.tr,
+                  icon: _nav[i].$1,
+                  active: controller.index.value == i,
+                  badge: i == 3 ? controller.pendingCount.value : 0,
+                  onTap: () => controller.go(i),
+                ),
             ],
           ),
         ),
-      );
+        const Spacer(),
+        const LangToggle(color: AppColors.cream),
+        const SizedBox(height: 12),
+        _userCard(),
+      ],
+    ),
+  );
 
-  Widget _bell() => Obx(() => Badge(
-        isLabelVisible: controller.unreadCount.value > 0,
-        label: Text('${controller.unreadCount.value}'),
-        backgroundColor: AppColors.burgundy,
-        child: Material(
-          color: AppColors.sand,
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(14),
-            onTap: () {
-              // TODO: قائمة الإشعارات
-            },
-            child: const Padding(
-              padding: EdgeInsets.all(12),
-              child: Icon(Icons.notifications_none_rounded,
-                  color: AppColors.burgundy),
+  Widget _brand() => Row(
+    children: [
+      Image.asset(
+        AppAssets.logo,
+        width: 44,
+        errorBuilder: (_, _, _) => const Icon(
+          Icons.menu_book_rounded,
+          size: 40,
+          color: AppColors.cream,
+        ),
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppStrings.appName.tr,
+              style: AppTextStyles.wordmark.copyWith(fontSize: 26),
+            ),
+            Text(
+              AppStrings.adminPanel.tr,
+              style: AppTextStyles.muted.copyWith(
+                color: AppColors.cream.withValues(alpha: 0.7),
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  Widget _userCard() => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: AppColors.burgundy.withValues(alpha: 0.5),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      children: [
+        const CircleAvatar(
+          backgroundColor: AppColors.cream,
+          foregroundColor: AppColors.deep,
+          child: Icon(Icons.person_outline_rounded),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            AppStrings.libraryManager.tr,
+            style: AppTextStyles.body.copyWith(
+              color: AppColors.cream,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
-      ));
+        IconButton(
+          icon: const Icon(Icons.logout_rounded, color: AppColors.cream),
+          onPressed: controller.logout,
+        ),
+      ],
+    ),
+  );
+
+  Widget _content() => Expanded(
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Obx(
+                  () => Text(
+                    _nav[controller.index.value].$2.tr,
+                    style: AppTextStyles.h2.copyWith(fontSize: 28),
+                  ),
+                ),
+              ),
+              _bell(),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Expanded(child: Obx(() => _page(controller.index.value))),
+        ],
+      ),
+    ),
+  );
+
+  Widget _bell() => Obx(
+    () => Badge(
+      isLabelVisible: controller.unreadCount.value > 0,
+      label: Text('${controller.unreadCount.value}'),
+      backgroundColor: AppColors.burgundy,
+      child: Material(
+        color: AppColors.sand,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            // TODO: قائمة الإشعارات
+          },
+          child: const Padding(
+            padding: EdgeInsets.all(12),
+            child: Icon(
+              Icons.notifications_none_rounded,
+              color: AppColors.burgundy,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

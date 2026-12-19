@@ -13,6 +13,7 @@ import 'core/services/api_service.dart';
 import 'core/services/dio_client.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
+import 'admin/controllers/books_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,7 @@ Future<void> main() async {
   Get.put(ApiService());
   Get.put(AdminAuthService());
   Get.put(LocaleController());
+  Get.lazyPut(() => AdminBooksController());
 
   // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
   Get.put(AdminShellController());
