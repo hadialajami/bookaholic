@@ -65,4 +65,12 @@ class Validators {
     }
     return null;
   }
+    // رمز التأكيد: 6 أرقام بالضبط
+  static String? otp(String? v) {
+    if (v == null || v.trim().isEmpty) return AppStrings.required.tr;
+    if (!RegExp(r'^\d{6}$').hasMatch(_digits(v.trim()))) {
+      return AppStrings.invalidOtp.tr;
+    }
+    return null;
+  }
 }

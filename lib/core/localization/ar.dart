@@ -32,8 +32,7 @@ const Map<String, String> ar = {
   AppStrings.newAccount: 'إنشاء حساب جديد',
   AppStrings.haveAccount: 'لديك حساب بالفعل؟',
   AppStrings.loginHint: 'سنرسل لك رمز تحقق مكوّناً من 4 أرقام عبر رسالة نصية.',
-  AppStrings.registerHint:
-      'سنتحقق من رقمك برمز يصلك عبر رسالة نصية قبل إنشاء الحساب.',
+  AppStrings.registerHint: 'سنعرض لك رمز تحقق من 6 أرقام لتأكيد حسابك.',   // ar
   AppStrings.sendFailed: 'تعذّر إرسال الرمز، تحقق من رقم الهاتف',
   AppStrings.adminPanel: 'لوحة تحكم المدير',
   AppStrings.libraryManager: 'مدير المكتبة',
@@ -43,7 +42,11 @@ const Map<String, String> ar = {
   AppStrings.navRequests: 'طلبات الاستعارة',
   AppStrings.navBorrowers: 'المستعيرون',
   AppStrings.navReports: 'التقارير',
-
+  AppStrings.verify: 'تأكيد',
+  AppStrings.invalidOtp: 'الرمز يجب أن يتكوّن من 6 أرقام',
+  AppStrings.otpNoticeTitle: 'رمز التحقق',
+  AppStrings.otpNoticeBody: 'رمز التحقق الخاص بك هو @code. أدخله في الشاشة التالية لتأكيد حسابك.',
+  AppStrings.accountActive: 'حسابك مفعّل مسبقاً، سجّل الدخول',
   AppStrings.save: 'حفظ',
   AppStrings.delete: 'حذف',
   AppStrings.viewAll: 'عرض الكل',

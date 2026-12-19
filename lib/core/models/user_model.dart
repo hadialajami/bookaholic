@@ -6,6 +6,7 @@ class UserModel {
   final String phoneNu;
   final UserRole role;
   final String? address;
+  final bool isActive;
 
   const UserModel({
     required this.id,
@@ -13,6 +14,7 @@ class UserModel {
     required this.phoneNu,
     required this.role,
     this.address,
+    this.isActive = true,
   });
 
   bool get isOwner => role == UserRole.owner;
@@ -23,6 +25,9 @@ class UserModel {
         phoneNu: j['phoneNu']?.toString() ?? '',
         role: UserRole.fromString(j['role']?.toString() ?? ''),
         address: j['address']?.toString(),
+        isActive: j.containsKey('isActive')
+            ? (j['isActive'] == true || j['isActive'] == 1)
+            : true,
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,6 +36,7 @@ class UserModel {
         'phoneNu': phoneNu,
         'role': role.apiValue,
         'address': address,
+        'isActive': isActive,
       };
 
   UserModel copyWith({String? fullName, String? phoneNu, String? address}) =>
@@ -40,5 +46,6 @@ class UserModel {
         phoneNu: phoneNu ?? this.phoneNu,
         role: role,
         address: address ?? this.address,
+        isActive: isActive,
       );
 }

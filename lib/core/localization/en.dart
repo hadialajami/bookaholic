@@ -28,13 +28,17 @@ const Map<String, String> en = {
   AppStrings.invalidPrice: 'Price must be a non-negative number',
   AppStrings.invalidPhone:
       'Invalid number: it must be 9 digits and start with 9',
+        AppStrings.verify: 'Verify',
+  AppStrings.invalidOtp: 'The code must be 6 digits',
+  AppStrings.otpNoticeTitle: 'Verification code',
+  AppStrings.otpNoticeBody: 'Your verification code is @code. Enter it on the next screen to confirm your account.',
+  AppStrings.accountActive: 'Your account is already active, please log in',
   AppStrings.sendCode: 'Send verification code',
   AppStrings.noAccount: "Don't have an account?",
   AppStrings.newAccount: 'Create a new account',
   AppStrings.haveAccount: 'Already have an account?',
-  AppStrings.loginHint: "We'll send you a 4-digit code by SMS.",
-  AppStrings.registerHint:
-      "We'll verify your number with an SMS code before creating the account.",
+
+  AppStrings.registerHint: "We'll show you a 6-digit code to confirm your account.", // en
   AppStrings.sendFailed: 'Could not send the code, check the phone number',
   AppStrings.adminPanel: 'Admin panel',
   AppStrings.libraryManager: 'Library manager',

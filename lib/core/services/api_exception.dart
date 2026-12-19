@@ -14,7 +14,7 @@ class ApiException implements Exception {
   bool get isForbidden => statusCode == 403;
   bool get isNotFound => statusCode == 404;
   bool get isValidation => statusCode == 422;
-
+  bool get isConflict => statusCode == 409;
   String? fieldError(String field) {
     final list = fieldErrors[field];
     return (list == null || list.isEmpty) ? null : list.first;

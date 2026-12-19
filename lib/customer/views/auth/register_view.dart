@@ -5,9 +5,8 @@ import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_text_styles.dart';
-import '../../../core/utils/snackbar_helper.dart';
-import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../controllers/auth_controller.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -17,35 +16,37 @@ class RegisterView extends StatefulWidget {
 }
 
 class _RegisterViewState extends State<RegisterView> {
+  final AuthController c = Get.find<AuthController>();
   final _name = TextEditingController();
   final _phone = TextEditingController();
-  String? _nameError;
-  String? _phoneError;
+  final _pass = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _hidePass = true;
+  bool _hideConfirm = true;
+
+  static const Color _errorColor = Color(0xFFF0A59C);
+
+  @override
+  void initState() {
+    super.initState();
+    c.clearErrors();
+  }
 
   @override
   void dispose() {
     _name.dispose();
     _phone.dispose();
+    _pass.dispose();
+    _confirm.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    final nameErr = Validators.required(_name.text);
-    final phoneErr = Validators.phone(_phone.text);
-    setState(() {
-      _nameError = nameErr;
-      _phoneError = phoneErr;
-    });
-    if (nameErr != null || phoneErr != null) {
-      AppSnack.err(AppStrings.sendFailed.tr);
-      return;
-    }
-    // TODO(ربط): إنشاء الحساب ثم صفحة التحقق
-  }
+  void _submit() =>
+      c.register(_name.text, _phone.text, _pass.text, _confirm.text);
 
-  OutlineInputBorder _border(Color c) => OutlineInputBorder(
+  OutlineInputBorder _border(Color color) => OutlineInputBorder(
         borderRadius: BorderRadius.circular(36),
-        borderSide: BorderSide(color: c),
+        borderSide: BorderSide(color: color),
       );
 
   Widget _divider() => Container(
@@ -55,17 +56,49 @@ class _RegisterViewState extends State<RegisterView> {
         color: AppColors.cream.withOpacity(0.5),
       );
 
+  InputDecoration _decoration({
+    required String hint,
+    required Widget prefix,
+    Widget? suffix,
+    String? error,
+  }) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: AppTextStyles.body
+          .copyWith(color: AppColors.cream.withOpacity(0.45), fontSize: 16),
+      filled: true,
+      fillColor: AppColors.burgundy.withOpacity(0.5),
+      contentPadding:
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      prefixIcon: prefix,
+      suffixIcon: suffix,
+      errorText: error,
+      errorMaxLines: 2,
+      errorStyle: AppTextStyles.muted
+          .copyWith(color: _errorColor, fontWeight: FontWeight.w600),
+      border: _border(AppColors.cream.withOpacity(0.7)),
+      enabledBorder: _border(AppColors.cream.withOpacity(0.7)),
+      focusedBorder: _border(AppColors.cream),
+      errorBorder: _border(_errorColor),
+      focusedErrorBorder: _border(_errorColor),
+    );
+  }
+
+  Widget _iconPrefix(IconData icon) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(width: 16),
+          Icon(icon, color: AppColors.cream, size: 22),
+          _divider(),
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
-    const errorColor = Color(0xFFF0A59C);
+    final fieldStyle =
+        AppTextStyles.body.copyWith(color: AppColors.cream, fontSize: 16);
     final hintStyle = AppTextStyles.muted
         .copyWith(color: AppColors.cream.withOpacity(0.75));
-    final fieldText =
-        AppTextStyles.body.copyWith(color: AppColors.cream, fontSize: 16);
-    final fieldHint = AppTextStyles.body
-        .copyWith(color: AppColors.cream.withOpacity(0.45), fontSize: 16);
-    final errorStyle = AppTextStyles.muted
-        .copyWith(color: errorColor, fontWeight: FontWeight.w600);
 
     return Scaffold(
       backgroundColor: AppColors.authBg,
@@ -80,99 +113,116 @@ class _RegisterViewState extends State<RegisterView> {
                 children: [
                   Image.asset(
                     AppAssets.splashBg,
-                    height: 160,
+                    height: 150,
                     errorBuilder: (_, __, ___) => const Icon(
                         Icons.menu_book_rounded,
-                        size: 100,
+                        size: 90,
                         color: AppColors.cream),
                   ),
                   const SizedBox(height: 8),
                   Text(AppStrings.appName.tr,
                       style: AppTextStyles.wordmark.copyWith(fontSize: 40)),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
 
-                  // حقل الاسم
-                  TextField(
-                    controller: _name,
-                    keyboardType: TextInputType.name,
-                    onChanged: (_) {
-                      if (_nameError != null) setState(() => _nameError = null);
-                    },
-                    style: fieldText,
-                    cursorColor: AppColors.cream,
-                    decoration: InputDecoration(
-                      hintText: AppStrings.fullName.tr,
-                      hintStyle: fieldHint,
-                      filled: true,
-                      fillColor: AppColors.burgundy.withOpacity(0.5),
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 18),
-                      prefixIcon: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const SizedBox(width: 16),
-                          const Icon(Icons.person_outline_rounded,
-                              color: AppColors.cream, size: 22),
-                          _divider(),
-                        ],
-                      ),
-                      errorText: _nameError,
-                      errorStyle: errorStyle,
-                      border: _border(AppColors.cream.withOpacity(0.7)),
-                      enabledBorder: _border(AppColors.cream.withOpacity(0.7)),
-                      focusedBorder: _border(AppColors.cream),
-                      errorBorder: _border(errorColor),
-                      focusedErrorBorder: _border(errorColor),
-                    ),
-                  ),
+                  // ===== الاسم =====
+                  Obx(() => TextField(
+                        controller: _name,
+                        keyboardType: TextInputType.name,
+                        onChanged: (_) => c.nameError.value = null,
+                        style: fieldStyle,
+                        cursorColor: AppColors.cream,
+                        decoration: _decoration(
+                          hint: AppStrings.fullName.tr,
+                          error: c.nameError.value,
+                          prefix: _iconPrefix(Icons.person_outline_rounded),
+                        ),
+                      )),
 
                   const SizedBox(height: 16),
 
-                  // حقل الهاتف
-                  TextField(
-                    controller: _phone,
-                    keyboardType: TextInputType.phone,
-                    textDirection: TextDirection.ltr,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(9),
-                    ],
-                    onChanged: (_) {
-                      if (_phoneError != null) {
-                        setState(() => _phoneError = null);
-                      }
-                    },
-                    style: fieldText,
-                    cursorColor: AppColors.cream,
-                    decoration: InputDecoration(
-                      hintText: '9xx xxx xxx',
-                      hintStyle: fieldHint,
-                      filled: true,
-                      fillColor: AppColors.burgundy.withOpacity(0.5),
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 18),
-                      prefixIcon: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const SizedBox(width: 16),
-                          const Icon(Icons.phone_outlined,
-                              color: AppColors.cream, size: 22),
-                          _divider(),
-                          Text('+963',
-                              textDirection: TextDirection.ltr,
-                              style: fieldText.copyWith(
-                                  fontWeight: FontWeight.w700)),
-                          const SizedBox(width: 12),
+                  // ===== الهاتف =====
+                  Obx(() => TextField(
+                        controller: _phone,
+                        keyboardType: TextInputType.phone,
+                        textDirection: TextDirection.ltr,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(9),
                         ],
+                        onChanged: (_) => c.phoneError.value = null,
+                        style: fieldStyle,
+                        cursorColor: AppColors.cream,
+                        decoration: _decoration(
+                          hint: '9xx xxx xxx',
+                          error: c.phoneError.value,
+                          prefix: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const SizedBox(width: 16),
+                              const Icon(Icons.phone_outlined,
+                                  color: AppColors.cream, size: 22),
+                              _divider(),
+                              Text('+963',
+                                  textDirection: TextDirection.ltr,
+                                  style: fieldStyle.copyWith(
+                                      fontWeight: FontWeight.w700)),
+                              const SizedBox(width: 12),
+                            ],
+                          ),
+                        ),
+                      )),
+
+                  const SizedBox(height: 16),
+
+                  // ===== كلمة المرور =====
+                  Obx(() => TextField(
+                        controller: _pass,
+                        obscureText: _hidePass,
+                        textDirection: TextDirection.ltr,
+                        onChanged: (_) => c.passError.value = null,
+                        style: fieldStyle,
+                        cursorColor: AppColors.cream,
+                        decoration: _decoration(
+                          hint: AppStrings.password.tr,
+                          error: c.passError.value,
+                          prefix: _iconPrefix(Icons.lock_outline_rounded),
+                          suffix: IconButton(
+                            icon: Icon(
+                              _hidePass
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              color: AppColors.cream,
+                            ),
+                            onPressed: () =>
+                                setState(() => _hidePass = !_hidePass),
+                          ),
+                        ),
+                      )),
+
+                  const SizedBox(height: 16),
+
+                  // ===== تأكيد كلمة المرور =====
+                  TextField(
+                    controller: _confirm,
+                    obscureText: _hideConfirm,
+                    textDirection: TextDirection.ltr,
+                    onChanged: (_) => c.passError.value = null,
+                    onSubmitted: (_) => _submit(),
+                    style: fieldStyle,
+                    cursorColor: AppColors.cream,
+                    decoration: _decoration(
+                      hint: AppStrings.confirmPassword.tr,
+                      prefix: _iconPrefix(Icons.lock_outline_rounded),
+                      suffix: IconButton(
+                        icon: Icon(
+                          _hideConfirm
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: AppColors.cream,
+                        ),
+                        onPressed: () =>
+                            setState(() => _hideConfirm = !_hideConfirm),
                       ),
-                      errorText: _phoneError,
-                      errorMaxLines: 2,
-                      errorStyle: errorStyle,
-                      border: _border(AppColors.cream.withOpacity(0.7)),
-                      enabledBorder: _border(AppColors.cream.withOpacity(0.7)),
-                      focusedBorder: _border(AppColors.cream),
-                      errorBorder: _border(errorColor),
-                      focusedErrorBorder: _border(errorColor),
                     ),
                   ),
 
@@ -180,11 +230,15 @@ class _RegisterViewState extends State<RegisterView> {
                   Text(AppStrings.registerHint.tr,
                       textAlign: TextAlign.center, style: hintStyle),
                   const SizedBox(height: 24),
-                  AppButton(
-                    label: AppStrings.register.tr,
-                    onDark: true,
-                    onPressed: _submit,
-                  ),
+
+                  // ===== زر التسجيل =====
+                  Obx(() => AppButton(
+                        label: AppStrings.register.tr,
+                        onDark: true,
+                        loading: c.loading.value,
+                        onPressed: _submit,
+                      )),
+
                   const SizedBox(height: 28),
                   Text(AppStrings.haveAccount.tr, style: hintStyle),
                   const SizedBox(height: 12),

@@ -11,6 +11,7 @@ class CustomerPages {
     GetPage(name: AppRoutes.splash, page: () => const SplashView()),
     GetPage(name: AppRoutes.login, page: () => const LoginView()),
     GetPage(name: AppRoutes.register, page: () => const RegisterView()),
+    // GetPage(name: AppRoutes.otp, page: () => const OtpView()),
     // الصفحات الباقية (home وغيرها) تنضاف هون لما نبنيها
   ];
 }

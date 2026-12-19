@@ -9,6 +9,7 @@ class AppStrings {
   static const String loading = 'loading';
   static const String serverError = 'server_error';
 
+
   // الدخول والتسجيل
   static const String login = 'login';
   static const String register = 'register';
@@ -24,6 +25,12 @@ class AppStrings {
   static const String loginHint = 'login_hint';
   static const String registerHint = 'register_hint';
   static const String sendFailed = 'send_failed';
+
+    static const String verify = 'verify';
+  static const String invalidOtp = 'invalid_otp';
+  static const String otpNoticeTitle = 'otp_notice_title';
+  static const String otpNoticeBody = 'otp_notice_body';
+  static const String accountActive = 'account_active';
   // حالات الطلب والدفع
   static const String preparing = 'preparing';
   static const String sent = 'sent';

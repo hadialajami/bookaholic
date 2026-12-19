@@ -13,6 +13,7 @@ class AppRoutes {
   static const String checkout = '/checkout';
   static const String success = '/success';
   static const String orderDetails = '/order-details';
+  static const String otp = '/otp';
 
   // المدير
   static const String adminLogin = '/admin/login';
