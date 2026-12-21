@@ -1,4 +1,8 @@
+import 'package:bookaholic/customer/controllers/cart_controller.dart';
+import 'package:bookaholic/customer/controllers/favorites_controller.dart';
 import 'package:bookaholic/customer/services/auth_service.dart';
+import 'package:bookaholic/customer/services/category_service.dart';
+import 'package:bookaholic/customer/services/favorite_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
@@ -31,6 +35,10 @@ Future<void> main() async {
 
   // 5) الـ controller: بينعمل أول ما أي شاشة تستدعيه بـ Get.find
   Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
+    Get.put(CustomerCategoryService(), permanent: true);
+  Get.put(CustomerFavoritesService(), permanent: true);
+    Get.lazyPut<FavoritesController>(() => FavoritesController(), fenix: true);
+  Get.lazyPut<CartController>(() => CartController(), fenix: true);
 
   runApp(const CustomerApp());
 }

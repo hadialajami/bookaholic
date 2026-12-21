@@ -131,5 +131,67 @@ class AppStrings {
   static const String deleteBookTitle = 'delete_book_title';
   static const String deleteBookText = 'delete_book_text';
 
-  
+    // التنقل والرئيسية
+  static const String navHome = 'nav_home';
+
+  static const String navFavorites = 'nav_favorites';
+  static const String navOrders = 'nav_orders';
+  static const String navAccount = 'nav_account';
+  static const String helloUser = 'hello_user';
+  static const String whatToRead = 'what_to_read';
+  static const String searchHint = 'search_hint';
+  static const String bookOfWeek = 'book_of_week';
+  static const String borrowNow = 'borrow_now';
+  static const String categories = 'categories';
+
+  static const String mostBorrowed = 'most_borrowed';
+  static const String comingSoon = 'coming_soon';
+
+  // شاشة التأكيد
+  static const String otpTitle = 'otp_title';
+  static const String otpSubtitle = 'otp_subtitle';
+  static const String confirmCode = 'confirm_code';
+  static const String yourCode = 'your_code';
+
+    // عدّاد الكتب
+  static const String noBooksYet = 'no_books_yet';
+  static const String oneBook = 'one_book';
+  static const String twoBooks = 'two_books';
+  static const String nBooks = 'n_books';
+  static const String nBooksMany = 'n_books_many';
+
+  // التصنيفات وكتب التصنيف
+  static const String chooseCategory = 'choose_category';
+  static const String searchInCategory = 'search_in_category';
+  static const String sortBy = 'sort_by';
+  static const String sortNewest = 'sort_newest';
+  static const String sortName = 'sort_name';
+  static const String sortPrice = 'sort_price';
+  static const String emptyCategoryTitle = 'empty_category_title';
+  static const String emptyCategorySub = 'empty_category_sub';
+  static const String browseOther = 'browse_other';
+
+  // البحث
+  static const String searchPlaceholder = 'search_placeholder';
+  static const String recentSearches = 'recent_searches';
+  static const String browseByCategory = 'browse_by_category';
+  static const String all = 'all';
+  static const String resultsFound = 'results_found';
+  static const String noResultsTitle = 'no_results_title';
+  static const String noResultsSub = 'no_results_sub';
+  static const String clearSearch = 'clear_search';
+
+  // تفاصيل الكتاب
+  static const String bookDetails = 'book_details';
+  static const String copiesAvailable = 'copies_available';
+  static const String borrowPrice = 'borrow_price';
+  static const String maxPeriod = 'max_period';
+  static const String daysN = 'days_n';
+  static const String aboutBook = 'about_book';
+  static const String availableForBorrow = 'available_for_borrow';
+  static const String unavailableNow = 'unavailable_now';
+  static const String addToCart = 'add_to_cart';
+  static const String notifyMe = 'notify_me';
+  static const String available = 'available';
+  static const String unavailable = 'unavailable';
 }
