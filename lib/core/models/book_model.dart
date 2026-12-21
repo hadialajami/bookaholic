@@ -28,6 +28,7 @@ class BookModel {
   });
 
   bool get isAvailable => available && quantity > 0;
+   String get priceText => '\$${price.toStringAsFixed(2)}';
 
   factory BookModel.fromJson(Map<String, dynamic> j) {
     final type = j['type'];
