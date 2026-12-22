@@ -11,6 +11,7 @@ import '../controllers/admin_shell_controller.dart';
 import 'categories/categories_view.dart';
 import 'dashboard/dashboard_view.dart';
 import 'books/books_view.dart';
+import 'requests/requests_view.dart';
 
 class AdminShell extends GetView<AdminShellController> {
   const AdminShell({super.key});
@@ -42,6 +43,8 @@ class AdminShell extends GetView<AdminShellController> {
         return const BooksView();
       case 2:
         return const CategoriesView();
+      case 3:
+        return const RequestsView();
       default:
         return Center(child: Text(_nav[i].$2.tr, style: AppTextStyles.muted));
     }
