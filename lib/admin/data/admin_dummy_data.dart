@@ -8,7 +8,14 @@ import '../../core/models/order_model.dart';
 /// لما تجهز الخدمات (book_service / order_service...) بتنحذف هالملف.
 class AdminDummyData {
   AdminDummyData._();
-
+  // أرقام هواتف المستعيرين (وهمية) حسب الاسم
+  static const Map<String, String> phones = {
+    'رنا خوري': '0955662410',
+    'سامر العلي': '0944118355',
+    'ليلى حداد': '0933221904',
+    'نبال الأحمد': '0912345678',
+  };
+  
   static final List<CategoryModel> categories = [
     CategoryModel(
       id: 1,

@@ -12,6 +12,9 @@ import 'categories/categories_view.dart';
 import 'dashboard/dashboard_view.dart';
 import 'books/books_view.dart';
 import 'requests/requests_view.dart';
+import 'customers/customers_view.dart';
+import 'reports/reports_view.dart';
+import 'widgets/notification_dropdown.dart';
 
 class AdminShell extends GetView<AdminShellController> {
   const AdminShell({super.key});
@@ -45,6 +48,10 @@ class AdminShell extends GetView<AdminShellController> {
         return const CategoriesView();
       case 3:
         return const RequestsView();
+      case 4:
+        return const CustomersView();
+      case 5:
+        return const ReportsView();
       default:
         return Center(child: Text(_nav[i].$2.tr, style: AppTextStyles.muted));
     }
@@ -181,9 +188,7 @@ class AdminShell extends GetView<AdminShellController> {
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: () {
-            // TODO: قائمة الإشعارات
-          },
+          onTap: showNotificationsDropdown,
           child: const Padding(
             padding: EdgeInsets.all(12),
             child: Icon(

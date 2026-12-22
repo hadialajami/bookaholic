@@ -224,4 +224,34 @@ class AppStrings {
   static const String confirmChange = 'confirm_change';
   static const String statusChanged = 'status_changed';
   static const String statusChangedStock = 'status_changed_stock';
+    // المستعيرون
+  static const String borrowersCount = 'borrowers_count';
+  static const String colPhone = 'col_phone';
+  static const String colTotalOrders = 'col_total_orders';
+  static const String colCurrentOrders = 'col_current_orders';
+  static const String colReturnedBooks = 'col_returned_books';
+  static const String orderHistory = 'order_history';
+  static const String noBorrowers = 'no_borrowers';
+  // التقارير
+  static const String reportsSubtitle = 'reports_subtitle';
+  static const String periodLabel = 'period_label';
+  static const String last30 = 'last_30';
+  static const String last3m = 'last_3m';
+  static const String last6m = 'last_6m';
+  static const String exportPdf = 'export_pdf';
+  static const String exportSoon = 'export_soon';
+  static const String borrowedBooksChart = 'borrowed_books_chart';
+  static const String ordersChart = 'orders_chart';
+  static const String sampleData = 'sample_data';
+  static const String topBooks = 'top_books';
+  static const String borrowsCount = 'borrows_count';
+  static const String ordersByStatus = 'orders_by_status';
+  // الإشعارات
+  static const String notificationsTitle = 'notifications_title';
+  static const String markAllRead = 'mark_all_read';
+  static const String notifOutOfStock = 'notif_out_of_stock';
+  static const String notifOutOfStockBody = 'notif_out_of_stock_body';
+  static const String notifReturnSoon = 'notif_return_soon';
+  static const String notifReturnBody = 'notif_return_body';
+  static const String noNotifications = 'no_notifications';
 }
