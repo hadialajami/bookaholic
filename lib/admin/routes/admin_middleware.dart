@@ -6,6 +6,7 @@ import '../../core/services/storage_service.dart';
 class AdminMiddleware extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
+        if (const bool.fromEnvironment('PREVIEW')) return null; // معاينة بدون سيرفر
     final s = Get.find<StorageService>();
     final isOwner = s.hasSession && (s.user?.isOwner ?? false);
     return isOwner ? null : const RouteSettings(name: AppRoutes.adminLogin);

@@ -194,4 +194,64 @@ class AppStrings {
   static const String notifyMe = 'notify_me';
   static const String available = 'available';
   static const String unavailable = 'unavailable';
+    // طلبات الاستعارة
+  static const String requestsSubtitle = 'requests_subtitle';
+  static const String filterAllOrders = 'filter_all_orders';
+  static const String colRequestDate = 'col_request_date';
+  static const String colNearestReturn = 'col_nearest_return';
+  static const String colAmount = 'col_amount';
+  static const String colOrderStatus = 'col_order_status';
+  static const String colPayment = 'col_payment';
+  static const String noRequests = 'no_requests';
+  static const String requestTitle = 'request_title';
+  static const String createdOn = 'created_on';
+  static const String borrowerInfo = 'borrower_info';
+  static const String borrowerName = 'borrower_name';
+  static const String deliveryAddress = 'delivery_address';
+  static const String booksAndReturn = 'books_and_return';
+  static const String qtyReturn = 'qty_return';
+  static const String totalAmount = 'total_amount';
+  static const String paymentTitle = 'payment_title';
+  static const String paymentMethod = 'payment_method';
+  static const String confirmPayment = 'confirm_payment';
+  static const String paymentConfirmText = 'payment_confirm_text';
+  static const String paymentChanged = 'payment_changed';
+  static const String changeStatusTitle = 'change_status_title';
+  static const String currentStatus = 'current_status';
+  static const String confirmStatusTitle = 'confirm_status_title';
+  static const String confirmStatusText = 'confirm_status_text';
+  static const String confirmStatusStockText = 'confirm_status_stock_text';
+  static const String confirmChange = 'confirm_change';
+  static const String statusChanged = 'status_changed';
+  static const String statusChangedStock = 'status_changed_stock';
+    // المستعيرون
+  static const String borrowersCount = 'borrowers_count';
+  static const String colPhone = 'col_phone';
+  static const String colTotalOrders = 'col_total_orders';
+  static const String colCurrentOrders = 'col_current_orders';
+  static const String colReturnedBooks = 'col_returned_books';
+  static const String orderHistory = 'order_history';
+  static const String noBorrowers = 'no_borrowers';
+  // التقارير
+  static const String reportsSubtitle = 'reports_subtitle';
+  static const String periodLabel = 'period_label';
+  static const String last30 = 'last_30';
+  static const String last3m = 'last_3m';
+  static const String last6m = 'last_6m';
+  static const String exportPdf = 'export_pdf';
+  static const String exportSoon = 'export_soon';
+  static const String borrowedBooksChart = 'borrowed_books_chart';
+  static const String ordersChart = 'orders_chart';
+  static const String sampleData = 'sample_data';
+  static const String topBooks = 'top_books';
+  static const String borrowsCount = 'borrows_count';
+  static const String ordersByStatus = 'orders_by_status';
+  // الإشعارات
+  static const String notificationsTitle = 'notifications_title';
+  static const String markAllRead = 'mark_all_read';
+  static const String notifOutOfStock = 'notif_out_of_stock';
+  static const String notifOutOfStockBody = 'notif_out_of_stock_body';
+  static const String notifReturnSoon = 'notif_return_soon';
+  static const String notifReturnBody = 'notif_return_body';
+  static const String noNotifications = 'no_notifications';
 }

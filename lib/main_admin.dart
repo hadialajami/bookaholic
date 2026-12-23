@@ -14,6 +14,10 @@ import 'core/services/dio_client.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
 import 'admin/controllers/books_controller.dart';
+import 'admin/controllers/requests_controller.dart';
+import 'admin/controllers/admin_notifications_controller.dart';
+import 'admin/controllers/customers_controller.dart';
+import 'admin/controllers/reports_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,17 +30,27 @@ Future<void> main() async {
   Get.put(LocaleController());
   
   Get.lazyPut(() => AdminBooksController());
+  Get.lazyPut(() => AdminRequestsController());
+  Get.lazyPut(() => AdminCustomersController());
+  Get.lazyPut(() => AdminReportsController());
+  // الإشعارات: وهمية هلأ، وبتنتقل لما تصير مربوطة بالباك
+  Get.put(AdminNotificationsController());
 
   // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
   Get.put(AdminShellController());
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => AdminCategoriesController());
 
-  // إذا فيه جلسة مدير محفوظة، ندخل على اللوحة مباشرة
+  // وضع المعاينة بدون سيرفر: --dart-define=PREVIEW=true
+  const preview = bool.fromEnvironment('PREVIEW');
   final isOwner = storage.hasSession && (storage.user?.isOwner ?? false);
-  runApp(AdminApp(
-    initialRoute: isOwner ? AppRoutes.adminDashboard : AppRoutes.adminLogin,
-  ));
+  runApp(
+    AdminApp(
+      initialRoute: (isOwner || preview)
+          ? AppRoutes.adminDashboard
+          : AppRoutes.adminLogin,
+    ),
+  );
 }
 
 class AdminApp extends StatelessWidget {

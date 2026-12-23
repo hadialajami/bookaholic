@@ -17,7 +17,6 @@ import 'core/theme/app_theme.dart';
 import 'customer/controllers/auth_controller.dart';
 import 'customer/routes/customer_pages.dart';
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -36,9 +35,9 @@ Future<void> main() async {
 
   // 5) الـ controller: بينعمل أول ما أي شاشة تستدعيه بـ Get.find
   Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
-    Get.put(CustomerCategoryService(), permanent: true);
+  Get.put(CustomerCategoryService(), permanent: true);
   Get.put(CustomerFavoritesService(), permanent: true);
-    Get.lazyPut<FavoritesController>(() => FavoritesController(), fenix: true);
+  Get.lazyPut<FavoritesController>(() => FavoritesController(), fenix: true);
   Get.lazyPut<CartController>(() => CartController(), fenix: true);
 
   runApp(const CustomerApp());
