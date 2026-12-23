@@ -1,4 +1,5 @@
 import 'package:bookaholic/customer/controllers/cart_controller.dart';
+import 'package:bookaholic/customer/controllers/category_controller.dart';
 import 'package:bookaholic/customer/controllers/favorites_controller.dart';
 import 'package:bookaholic/customer/services/auth_service.dart';
 import 'package:bookaholic/customer/services/category_service.dart';

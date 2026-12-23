@@ -24,6 +24,7 @@ Future<void> main() async {
   Get.put(ApiService());
   Get.put(AdminAuthService());
   Get.put(LocaleController());
+  
   Get.lazyPut(() => AdminBooksController());
 
   // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)

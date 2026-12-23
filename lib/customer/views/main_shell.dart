@@ -1,5 +1,5 @@
-import 'package:bookaholic/admin/views/categories/categories_view.dart';
 import 'package:bookaholic/customer/controllers/shell_controller.dart';
+import 'package:bookaholic/customer/views/categories/categories_view.dart'; // ← ملف الزبون
 import 'package:bookaholic/customer/views/home/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

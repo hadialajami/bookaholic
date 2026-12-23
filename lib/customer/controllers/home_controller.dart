@@ -3,7 +3,6 @@ import 'package:bookaholic/customer/services/book_service.dart';
 import 'package:bookaholic/customer/services/category_service.dart';
 import 'package:get/get.dart';
 import '../../core/constants/app_strings.dart';
-
 import '../../core/models/book_model.dart';
 import '../../core/models/category_model.dart';
 import '../../core/services/storage_service.dart';
@@ -22,6 +21,7 @@ class HomeController extends GetxController {
   // TODO(ربط): من NotificationsController لما نبنيه
   final hasUnread = false.obs;
 
+  /// الاسم الأول للمستخدم المسجّل (أو «مستعير» إذا ما في اسم)
   String get userName {
     final full = Get.find<StorageService>().user?.fullName ?? '';
     final first = full.trim().split(' ').first;
@@ -43,8 +43,8 @@ class HomeController extends GetxController {
         _fill(DummyData.categories, DummyData.popular);
         hasUnread.value = true;
       } else {
-   final cats = await Get.find<CustomerCategoryService>().fetchCategories();
-final books = await Get.find<CustomerBookService>().fetchBooks();
+        final cats = await Get.find<CustomerCategoryService>().fetchCategories();
+        final books = await Get.find<CustomerBookService>().fetchBooks();
         // الباك لا يرجّع عدد الاستعارات، فنعرض الكتب بترتيبها مؤقتاً
         _fill(cats, books);
       }
@@ -58,6 +58,8 @@ final books = await Get.find<CustomerBookService>().fetchBooks();
   void _fill(List<CategoryModel> cats, List<BookModel> books) {
     categories.assignAll(cats);
     popular.assignAll(books);
+
+    // كتاب الأسبوع: أول كتاب متوفر، وإلا أول كتاب بالقائمة
     BookModel? pick;
     for (final b in books) {
       if (b.isAvailable) {
