@@ -6,11 +6,15 @@ class ApiConstants {
   //  - جهاز حقيقي:           API_HOST=<IP اللابتوب من ipconfig>
   //  - لوحة المدير (ويب):    API_HOST=127.0.0.1
   static const String serverHost =
-      String.fromEnvironment('API_HOST', defaultValue: '192.168.1.5');
+      String.fromEnvironment('API_HOST', defaultValue: '192.168.137.235');
   static const String serverPort =
       String.fromEnvironment('API_PORT', defaultValue: '8000');
 
-  static const String baseUrl = 'http://$serverHost:$serverPort/api';
+  // رابط كامل (مثل ngrok). إذا انعطى، بيُستعمل بدل HOST و PORT
+  static const String _apiUrl = String.fromEnvironment('API_URL');
+
+  static const String baseUrl =
+      _apiUrl != '' ? _apiUrl : 'http://$serverHost:$serverPort/api';
 
   static const Duration connectTimeout = Duration(seconds: 15);
   static const Duration receiveTimeout = Duration(seconds: 15);

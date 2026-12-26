@@ -34,27 +34,25 @@ class HomeController extends GetxController {
     load();
   }
 
-  Future<void> load() async {
-    loading.value = true;
+  Future<void> load({bool silent = false}) async {
+    if (!silent) loading.value = true;
     errorMsg.value = null;
     try {
       if (kUseDummyData) {
-        await Future.delayed(const Duration(milliseconds: 400));
+        if (!silent) await Future.delayed(const Duration(milliseconds: 400));
         _fill(DummyData.categories, DummyData.popular);
         hasUnread.value = true;
       } else {
         final cats = await Get.find<CustomerCategoryService>().fetchCategories();
         final books = await Get.find<CustomerBookService>().fetchBooks();
-        // الباك لا يرجّع عدد الاستعارات، فنعرض الكتب بترتيبها مؤقتاً
         _fill(cats, books);
       }
     } on ApiException catch (e) {
-      errorMsg.value = e.message;
+      if (!silent) errorMsg.value = e.message;
     } finally {
       loading.value = false;
     }
   }
-
   void _fill(List<CategoryModel> cats, List<BookModel> books) {
     categories.assignAll(cats);
     popular.assignAll(books);

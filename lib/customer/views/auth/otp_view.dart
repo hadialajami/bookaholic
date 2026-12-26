@@ -135,34 +135,32 @@ class _OtpViewState extends State<OtpView> {
                             .copyWith(fontWeight: FontWeight.w800)),
                   ),
 
-                  // الرمز كإشعار داخل التطبيق (حسب الباك)
-                  Obx(() {
-                    final hint = c.otpHint.value;
-                    if (hint == null) return const SizedBox.shrink();
-                    return Container(
-                      margin: const EdgeInsets.only(top: 14),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: AppColors.cream,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.notifications_active_outlined,
-                              size: 20, color: AppColors.burgundy),
-                          const SizedBox(width: 8),
-                          Text(
-                            AppStrings.yourCode.trParams({'code': hint}),
+                  // تنبيه: الرمز وصل كإشعار داخل التطبيق (حسب الباك)
+                  Container(
+                    margin: const EdgeInsets.only(top: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: AppColors.cream,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.notifications_active_outlined,
+                            size: 20, color: AppColors.burgundy),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            AppStrings.otpNoticeShort.tr,
                             style: AppTextStyles.body
-                                .copyWith(fontWeight: FontWeight.w800),
+                                .copyWith(fontWeight: FontWeight.w700),
                           ),
-                        ],
-                      ),
-                    );
-                  }),
+                        ),
+                      ],
+                    ),
+                  ),
 
                   const SizedBox(height: 24),
 

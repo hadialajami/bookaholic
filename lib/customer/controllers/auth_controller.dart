@@ -1,4 +1,5 @@
 import 'package:bookaholic/core/services/api_exception.dart';
+import 'package:bookaholic/core/utils/in_app_notification.dart';
 import 'package:bookaholic/core/widgets/confirm_dialog.dart';
 import 'package:bookaholic/customer/services/auth_service.dart';
 import 'package:get/get.dart';
@@ -61,14 +62,11 @@ class AuthController extends GetxController {
       final result = await _service.register(
           fullName: name, phone: phone, passcode: passcode);
       pendingPhone = phone;
-      otpHint.value = result.otp;
+ 
 
       Get.toNamed(AppRoutes.otp);
       // الرمز يُعرض كإشعار داخل التطبيق حسب الباك
-      AppDialog.info(
-        title: AppStrings.otpNoticeTitle.tr,
-        text: AppStrings.otpNoticeBody.trParams({'code': result.otp}),
-      );
+         InAppNotification.showOtp(result.otp);
     });
   }
 

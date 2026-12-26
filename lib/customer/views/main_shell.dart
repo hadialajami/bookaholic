@@ -1,6 +1,7 @@
 import 'package:bookaholic/customer/controllers/shell_controller.dart';
 import 'package:bookaholic/customer/views/categories/categories_view.dart'; // ← ملف الزبون
 import 'package:bookaholic/customer/views/home/home_view.dart';
+import 'package:bookaholic/customer/views/profile/profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
@@ -40,7 +41,7 @@ class _MainShellViewState extends State<MainShellView> {
                        const CategoriesView(),
               _soon(Icons.favorite_border_rounded, AppStrings.navFavorites),
               _soon(Icons.receipt_long_outlined, AppStrings.navOrders),
-              _soon(Icons.person_outline_rounded, AppStrings.navAccount),
+            const AccountView(), 
             ],
           )),
       bottomNavigationBar: _bottomBar(),
