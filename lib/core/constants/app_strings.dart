@@ -254,4 +254,18 @@ class AppStrings {
   static const String notifReturnSoon = 'notif_return_soon';
   static const String notifReturnBody = 'notif_return_body';
   static const String noNotifications = 'no_notifications';
+    static const String otpNoticeShort = 'otp_notice_short';
+
+      static const String accTitle = 'acc_title';
+  static const String accEdit = 'acc_edit';
+  static const String accLanguage = 'acc_language';
+  static const String accLogout = 'acc_logout';
+  static const String accLogoutTitle = 'acc_logout_title';
+  static const String accLogoutBody = 'acc_logout_body';
+  static const String accCancel = 'acc_cancel';
+  static const String accSave = 'acc_save';
+  static const String accSaved = 'acc_saved';
+  static const String accFullName = 'acc_full_name';
+  static const String accAddress = 'acc_address';
+  static const String accNameRequired = 'acc_name_required';
 }

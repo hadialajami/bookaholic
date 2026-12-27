@@ -46,6 +46,7 @@ class _CategoriesViewState extends State<CategoriesView> {
                   color: AppColors.burgundy,
                   onRefresh: c.load,
                   child: GridView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(bottom: 24),
                     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent: 260,

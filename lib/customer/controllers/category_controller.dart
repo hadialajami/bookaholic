@@ -17,19 +17,16 @@ class CategoriesController extends GetxController {
     load();
   }
 
-  Future<void> load() async {
-    loading.value = true;
+  Future<void> load({bool silent = false}) async {
+    if (!silent) loading.value = true;
     errorMsg.value = null;
     try {
       if (kUseDummyData) {
-        await Future.delayed(const Duration(milliseconds: 300));
+        if (!silent) await Future.delayed(const Duration(milliseconds: 300));
         categories.assignAll(DummyData.categories);
       } else {
         final cats = await Get.find<CustomerCategoryService>().fetchCategories();
         final books = await Get.find<CustomerBookService>().fetchBooks();
-
-        // الباك ما يرجّع عدد كتب التصنيف، فنحسبه من قائمة الكتب (المتوفرة فقط)
-        // حتى يتطابق العدد مع اللي بتعرضه شاشة كتب التصنيف
         final counts = <int, int>{};
         for (final b in books) {
           if (b.isAvailable) {
@@ -40,7 +37,7 @@ class CategoriesController extends GetxController {
             cats.map((c) => c.copyWith(booksCount: counts[c.id] ?? 0)));
       }
     } on ApiException catch (e) {
-      errorMsg.value = e.message;
+      if (!silent) errorMsg.value = e.message; // بالتحديث الصامت نبقي البيانات القديمة
     } finally {
       loading.value = false;
     }

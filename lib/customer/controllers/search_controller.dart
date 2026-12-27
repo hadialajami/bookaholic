@@ -110,11 +110,15 @@ class BookSearchController extends GetxController {
       // تجاهل نتيجة قديمة إذا تغيّر النص أثناء الانتظار
       if (q != query.value.trim()) return;
       results.assignAll(found);
-    } on ApiException catch (e) {
-      errorMsg.value = e.message;
-    } finally {
-      if (q == query.value.trim()) loading.value = false;
-    }
+    }  on ApiException catch (e) {
+  if (q == query.value.trim()) {
+    errorMsg.value = e.message;
+  }
+} finally {
+  if (q == query.value.trim()) {
+    loading.value = false;
+  }
+}
   }
 
   void _saveRecent(String q) {

@@ -222,4 +222,18 @@ const Map<String, String> en = {
   AppStrings.notifReturnSoon: 'Book return date is near',
   AppStrings.notifReturnBody: 'Request #@id · @date',
   AppStrings.noNotifications: 'No notifications',
+    AppStrings.otpNoticeShort: 'Enter this code to confirm your account',
+
+      AppStrings.accTitle: 'My account',
+  AppStrings.accEdit: 'Edit profile',
+  AppStrings.accLanguage: 'Language',
+  AppStrings.accLogout: 'Log out',
+  AppStrings.accLogoutTitle: 'Log out',
+  AppStrings.accLogoutBody: 'Do you want to log out of your account?',
+  AppStrings.accCancel: 'Cancel',
+  AppStrings.accSave: 'Save',
+  AppStrings.accSaved: 'Changes saved',
+  AppStrings.accFullName: 'Full name',
+  AppStrings.accAddress: 'Address',
+  AppStrings.accNameRequired: 'Name is required',
 };

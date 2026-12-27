@@ -92,5 +92,7 @@ class DummyData {
   static List<BookModel> get popular {
     const order = [4, 5, 1, 2, 3, 6];
     return [for (final id in order) books.firstWhere((b) => b.id == id)];
+    
   }
-}
+}/// للتجربة فقط: يتخطى شاشة الدخول ويفتح الرئيسية مباشرة. اجعله false عند الربط.
+const bool kSkipAuth = true;

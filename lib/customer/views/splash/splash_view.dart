@@ -1,3 +1,5 @@
+import 'package:bookaholic/core/services/storage_service.dart';
+import 'package:bookaholic/customer/data/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -21,9 +23,13 @@ class _SplashViewState extends State<SplashView> {
     super.initState();
     // بعد ثانيتين: إذا في توكن محفوظ للرئيسية، وإلا للدخول
     // (يتطلب await GetStorage.init() بـ main قبل runApp)
+    
     Future.delayed(const Duration(seconds: 2), () {
-      final token = GetStorage().read(ApiConstants.tokenKey);
-      Get.offNamed(token != null ? AppRoutes.home : AppRoutes.login);
+      // final token = GetStorage().read(ApiConstants.tokenKey);
+      //       final loggedIn = kSkipAuth || Get.find<StorageService>().hasSession;
+      // Get.offNamed(token != null ? AppRoutes.home : AppRoutes.login);
+            final loggedIn = kSkipAuth || Get.find<StorageService>().hasSession;
+      Get.offNamed(loggedIn ? AppRoutes.home : AppRoutes.login);
     });
   }
 

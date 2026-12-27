@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_routes.dart';
@@ -16,9 +17,11 @@ class DioClient extends GetxService {
       baseUrl: ApiConstants.baseUrl,
       connectTimeout: ApiConstants.connectTimeout,
       receiveTimeout: ApiConstants.receiveTimeout,
-      headers: {'Accept': 'application/json'},
+      headers: {'Accept': 'application/json','ngrok-skip-browser-warning': '1',},
     ));
-
+if (kDebugMode) {
+  dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+}
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
         options.headers['Accept-Language'] = _storage.lang;
@@ -36,13 +39,19 @@ class DioClient extends GetxService {
     return this;
   }
 
-  void _onSessionExpired() {
-    if (_handlingExpiry || !_storage.hasSession) return;
-    _handlingExpiry = true;
-    final wasOwner = _storage.user?.isOwner ?? false;
-    _storage.clearSession().whenComplete(() {
-      Get.offAllNamed(wasOwner ? AppRoutes.adminLogin : AppRoutes.login);
-      _handlingExpiry = false;
-    });
+Future<void> _onSessionExpired() async {
+  if (_handlingExpiry || !_storage.hasSession) return;
+
+  _handlingExpiry = true;
+  final wasOwner = _storage.user?.isOwner ?? false;
+
+  try {
+    await _storage.clearSession();
+  } finally {
+    Get.offAllNamed(
+      wasOwner ? AppRoutes.adminLogin : AppRoutes.login,
+    );
+    _handlingExpiry = false;
   }
+}
 }
