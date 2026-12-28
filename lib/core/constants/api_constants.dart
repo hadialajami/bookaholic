@@ -44,14 +44,11 @@ class ApiConstants {
   static const String favorites = '/favorites';
   static const String favoritesToggle = '/favorites/toggle';
 
-  // TODO: غير موجودة بدليل الباك بعد
+   // الطلبات (مستعير)
   static const String orders = '/orders';
   static const String myOrders = '/orders/my';
-  static String orderStatus(int id) => '/orders/$id/status';
-  static const String adminOrders = '/admin/orders';
-  static String adminOrderPayment(int id) => '/admin/orders/$id/payment';
+
+  // الإشعارات
   static const String notifications = '/notifications';
   static String notificationRead(int id) => '/notifications/$id/read';
-  static const String reportBorrowed = '/reports/borrowed-books';
-  static const String reportSummary = '/reports/orders-summary';
 }

@@ -231,4 +231,18 @@ const Map<String, String> ar = {
   AppStrings.accFullName: 'الاسم الكامل',
   AppStrings.accAddress: 'العنوان',
   AppStrings.accNameRequired: 'الاسم مطلوب',
+
+    AppStrings.cartTitle: 'سلة الاستعارة',
+  AppStrings.cartEmpty: 'السلة فارغة',
+  AppStrings.cartEmptyHint: 'أضف كتباً من صفحة الكتاب لتبدأ طلب الاستعارة',
+  AppStrings.cartAdded: 'تمت الإضافة إلى السلة',
+  AppStrings.cartUnavailable: 'هذا الكتاب غير متوفر حالياً',
+  AppStrings.cartMaxQty: 'وصلت لأقصى كمية متوفرة',
+  AppStrings.cartAddress: 'عنوان التوصيل',
+  AppStrings.cartAddressHint: 'مثال: دمشق - المزة',
+  AppStrings.cartAddressRequired: 'العنوان مطلوب',
+  AppStrings.cartPaymentCod: 'الدفع عند الاستلام',
+  AppStrings.cartTotalBooks: 'عدد الكتب',
+  AppStrings.cartConfirm: 'تأكيد الطلب',
+  AppStrings.cartOrderDone: 'تم إرسال طلبك بنجاح',
 };
