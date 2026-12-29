@@ -24,22 +24,21 @@ Future<void> main() async {
 
   // الخدمات المشتركة: الترتيب مهم (ApiService بيحتاج DioClient)
   final storage = await Get.putAsync(() => StorageService().init());
-  Get.put(DioClient().init());
+Get.put(DioClient().init());
   Get.put(ApiService());
   Get.put(AdminAuthService());
   Get.put(LocaleController());
-  
+    // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
+  Get.put(AdminShellController());
+  // الإشعارات بعد الشل، لأنو بيحدّث شارة الجرس
+  Get.put(AdminNotificationsController());
+  Get.lazyPut(() => DashboardController());
+  Get.lazyPut(() => AdminCategoriesController());
   Get.lazyPut(() => AdminBooksController());
   Get.lazyPut(() => AdminRequestsController());
   Get.lazyPut(() => AdminCustomersController());
   Get.lazyPut(() => AdminReportsController());
-  // الإشعارات: وهمية هلأ، وبتنتقل لما تصير مربوطة بالباك
-  Get.put(AdminNotificationsController());
-
-  // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
-  Get.put(AdminShellController());
-  Get.lazyPut(() => DashboardController());
-  Get.lazyPut(() => AdminCategoriesController());
+  // وضع المعاينة بدون سيرفر: --dart-define=PREVIEW=true
 
   // وضع المعاينة بدون سيرفر: --dart-define=PREVIEW=true
   const preview = bool.fromEnvironment('PREVIEW');

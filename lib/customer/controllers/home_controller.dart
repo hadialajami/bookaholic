@@ -1,6 +1,7 @@
 import 'package:bookaholic/core/services/api_exception.dart';
 import 'package:bookaholic/customer/services/book_service.dart';
 import 'package:bookaholic/customer/services/category_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/models/book_model.dart';
@@ -34,25 +35,37 @@ class HomeController extends GetxController {
     load();
   }
 
-  Future<void> load({bool silent = false}) async {
-    if (!silent) loading.value = true;
-    errorMsg.value = null;
-    try {
-      if (kUseDummyData) {
-        if (!silent) await Future.delayed(const Duration(milliseconds: 400));
-        _fill(DummyData.categories, DummyData.popular);
-        hasUnread.value = true;
-      } else {
-        final cats = await Get.find<CustomerCategoryService>().fetchCategories();
-        final books = await Get.find<CustomerBookService>().fetchBooks();
-        _fill(cats, books);
-      }
-    } on ApiException catch (e) {
-      if (!silent) errorMsg.value = e.message;
-    } finally {
-      loading.value = false;
+Future<void> load({bool silent = false}) async {
+  if (!silent) loading.value = true;
+  errorMsg.value = null;
+
+  try {
+    if (kUseDummyData) {
+      // ← خلّي هون كود الـ dummy الحالي عندك بدون تغيير
+      return;
     }
+
+    final cats = await Get.find<CustomerCategoryService>().fetchCategories();
+    final books = await Get.find<CustomerBookService>().fetchBooks();
+    debugPrint('HOME cats=${cats.length} books=${books.length}');
+
+    categories.assignAll(cats);
+
+    // الباك ما عنده ترتيب «الأكثر استعارة»، فنعرض الأحدث (الأكبر id أولاً)
+    final sorted = [...books]..sort((a, b) => b.id.compareTo(a.id));
+    featured.value = sorted.isEmpty ? null : sorted.first;
+    popular.assignAll(sorted.take(10));
+  } on ApiException catch (e) {
+    debugPrint('HOME api error: ${e.message}');
+    if (!silent) errorMsg.value = e.message;
+  } catch (e, st) {
+    // أي خطأ تاني (مثلاً فشل تحويل JSON): نطبعه ونعرضه
+    debugPrint('HOME error: $e\n$st');
+    if (!silent) errorMsg.value = '$e';
+  } finally {
+    loading.value = false;
   }
+}
   void _fill(List<CategoryModel> cats, List<BookModel> books) {
     categories.assignAll(cats);
     popular.assignAll(books);

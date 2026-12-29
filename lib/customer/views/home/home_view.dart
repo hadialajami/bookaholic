@@ -1,6 +1,7 @@
 import 'package:bookaholic/core/widgets/book_card.dart';
 import 'package:bookaholic/core/widgets/loading_overlay.dart';
 import 'package:bookaholic/core/widgets/square_button.dart';
+import 'package:bookaholic/customer/views/cart/cart_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
@@ -12,6 +13,7 @@ import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../controllers/cart_controller.dart';
+
 import '../../controllers/home_controller.dart';
 import '../../controllers/shell_controller.dart';
 
@@ -29,43 +31,45 @@ class _HomeViewState extends State<HomeView> {
   final CartController cart = Get.find<CartController>();
 
   @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Obx(() {
-        if (c.loading.value) return const LoadingView();
-        if (c.errorMsg.value != null) {
-          return ErrorView(message: c.errorMsg.value!, onRetry: c.load);
-        }
-        return RefreshIndicator(
-          color: AppColors.burgundy,
-          onRefresh: c.load,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-            children: [
-              _header(),
-              const SizedBox(height: 16),
-              _searchBar(),
-              const SizedBox(height: 20),
-              if (c.featured.value != null) _featuredCard(c.featured.value!),
-              const SizedBox(height: 24),
-              _sectionHeader(
-                AppStrings.categories.tr,
-                onViewAll: () => Get.find<ShellController>().index.value = 1,
-              ),
-              const SizedBox(height: 12),
-              _categoriesRow(),
-              const SizedBox(height: 24),
-              _sectionHeader(AppStrings.mostBorrowed.tr,
-                  onViewAll: c.comingSoon),
-              const SizedBox(height: 12),
-              _popularRow(),
-            ],
-          ),
-        );
-      }),
-    );
-  }
+@override
+Widget build(BuildContext context) {
+  return SafeArea(
+    bottom: false,
+    child: Obx(() {
+      if (c.loading.value) return const LoadingView();
+      if (c.errorMsg.value != null) {
+        return ErrorView(message: c.errorMsg.value!, onRetry: c.load);
+      }
+      return RefreshIndicator(
+        color: AppColors.burgundy,
+        onRefresh: () => c.load(silent: true),
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          children: [
+            _header(),
+            const SizedBox(height: 16),
+            _searchBar(),
+            const SizedBox(height: 20),
+            if (c.featured.value != null) _featuredCard(c.featured.value!),
+            const SizedBox(height: 24),
+            _sectionHeader(
+              AppStrings.categories.tr,
+              onViewAll: () => Get.find<ShellController>().index.value = 1,
+            ),
+            const SizedBox(height: 12),
+            _categoriesRow(),
+            const SizedBox(height: 24),
+            _sectionHeader(AppStrings.mostBorrowed.tr,
+                onViewAll: c.comingSoon),
+            const SizedBox(height: 12),
+            _popularRow(),
+          ],
+        ),
+      );
+    }),
+  );
+}
 
   // ===== الهيدر: الصورة + الترحيب + إشعارات + سلة =====
   Widget _header() {
@@ -117,11 +121,11 @@ class _HomeViewState extends State<HomeView> {
         ),
         const SizedBox(width: 8),
         // السلة مع عدد العناصر
-        SquareButton(
-          icon: Icons.shopping_bag_outlined,
-          badge: cart.count.value,
-          onTap: c.comingSoon, // TODO(route): AppRoutes.cart
-        ),
+     SquareButton(
+  icon: Icons.shopping_bag_outlined,
+  badge: cart.count.value,
+  onTap: () => Get.toNamed(AppRoutes.cart),
+),
       ],
     );
   }

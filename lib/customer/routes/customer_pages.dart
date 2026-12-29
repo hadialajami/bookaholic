@@ -1,5 +1,6 @@
 import 'package:bookaholic/customer/views/auth/otp_view.dart';
 import 'package:bookaholic/customer/views/book/book_details_view.dart';
+import 'package:bookaholic/customer/views/cart/cart_view.dart';
 import 'package:bookaholic/customer/views/categories/category_books_view.dart';
 import 'package:bookaholic/customer/views/main_shell.dart';
 import 'package:bookaholic/customer/views/search/search_view.dart';
@@ -23,5 +24,6 @@ class CustomerPages {
     GetPage(name: AppRoutes.categoryBooks, page: () => const CategoryBooksView()),
     GetPage(name: AppRoutes.search, page: () => const SearchView()),
     GetPage(name: AppRoutes.bookDetails, page: () => const BookDetailsView()),
+   GetPage(name: AppRoutes.cart, page: () => const CartView()),
   ];
 }

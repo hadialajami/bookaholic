@@ -10,9 +10,12 @@ class ApiConstants {
   static const String serverPort =
       String.fromEnvironment('API_PORT', defaultValue: '8000');
 
-  // رابط كامل (مثل ngrok). إذا انعطى، بيُستعمل بدل HOST و PORT
-  static const String _apiUrl = String.fromEnvironment('API_URL');
-
+  // // رابط كامل (مثل ngrok). إذا انعطى، بيُستعمل بدل HOST و PORT
+  // static const String _apiUrl = String.fromEnvironment('API_URL');
+  static const String _apiUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'https://zipping-syrup-monetize.ngrok-free.dev/api',
+  );
   static const String baseUrl =
       _apiUrl != '' ? _apiUrl : 'http://$serverHost:$serverPort/api';
 
