@@ -268,4 +268,17 @@ class AppStrings {
   static const String accFullName = 'acc_full_name';
   static const String accAddress = 'acc_address';
   static const String accNameRequired = 'acc_name_required';
+    static const String cartTitle = 'cart_title';
+  static const String cartEmpty = 'cart_empty';
+  static const String cartEmptyHint = 'cart_empty_hint';
+  static const String cartAdded = 'cart_added';
+  static const String cartUnavailable = 'cart_unavailable';
+  static const String cartMaxQty = 'cart_max_qty';
+  static const String cartAddress = 'cart_address';
+  static const String cartAddressHint = 'cart_address_hint';
+  static const String cartAddressRequired = 'cart_address_required';
+  static const String cartPaymentCod = 'cart_payment_cod';
+  static const String cartTotalBooks = 'cart_total_books';
+  static const String cartConfirm = 'cart_confirm';
+  static const String cartOrderDone = 'cart_order_done';
 }

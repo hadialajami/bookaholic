@@ -236,4 +236,18 @@ const Map<String, String> en = {
   AppStrings.accFullName: 'Full name',
   AppStrings.accAddress: 'Address',
   AppStrings.accNameRequired: 'Name is required',
+
+    AppStrings.cartTitle: 'Borrowing cart',
+  AppStrings.cartEmpty: 'Your cart is empty',
+  AppStrings.cartEmptyHint: 'Add books from a book page to start a borrow order',
+  AppStrings.cartAdded: 'Added to cart',
+  AppStrings.cartUnavailable: 'This book is currently unavailable',
+  AppStrings.cartMaxQty: 'Maximum available quantity reached',
+  AppStrings.cartAddress: 'Delivery address',
+  AppStrings.cartAddressHint: 'e.g. Damascus - Mazzeh',
+  AppStrings.cartAddressRequired: 'Address is required',
+  AppStrings.cartPaymentCod: 'Cash on delivery',
+  AppStrings.cartTotalBooks: 'Books',
+  AppStrings.cartConfirm: 'Confirm order',
+  AppStrings.cartOrderDone: 'Your order has been sent',
 };

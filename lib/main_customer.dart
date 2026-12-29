@@ -3,8 +3,10 @@ import 'package:bookaholic/customer/controllers/category_controller.dart';
 import 'package:bookaholic/customer/controllers/favorites_controller.dart';
 import 'package:bookaholic/customer/controllers/profile_controller.dart';
 import 'package:bookaholic/customer/services/auth_service.dart';
+import 'package:bookaholic/customer/services/book_service.dart';
 import 'package:bookaholic/customer/services/category_service.dart';
 import 'package:bookaholic/customer/services/favorite_service.dart';
+import 'package:bookaholic/customer/services/order_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
@@ -27,13 +29,13 @@ Future<void> main() async {
   // 2) الاتصال بالباك (DioClient قبل ApiService)
   Get.put(DioClient().init(), permanent: true);
   Get.put(ApiService(), permanent: true);
-
+Get.put(CustomerOrderService());
   // 3) اللغة
   Get.put(LocaleController(), permanent: true);
 
   // 4) خدمات الزبون
   Get.put(CustomerAuthService(), permanent: true);
-
+  Get.put(CustomerBookService(), permanent: true);
   // 5) الـ controller: بينعمل أول ما أي شاشة تستدعيه بـ Get.find
   Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
   Get.put(CustomerCategoryService(), permanent: true);
@@ -41,7 +43,7 @@ Future<void> main() async {
   Get.lazyPut<FavoritesController>(() => FavoritesController(), fenix: true);
   Get.lazyPut<CartController>(() => CartController(), fenix: true);
   Get.lazyPut(() => AccountController(), fenix: true);
-
+  Get.lazyPut(() => CartController(), fenix: true);
   runApp(const CustomerApp());
 }
 

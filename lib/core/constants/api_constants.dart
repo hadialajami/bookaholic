@@ -10,9 +10,12 @@ class ApiConstants {
   static const String serverPort =
       String.fromEnvironment('API_PORT', defaultValue: '8000');
 
-  // رابط كامل (مثل ngrok). إذا انعطى، بيُستعمل بدل HOST و PORT
-  static const String _apiUrl = String.fromEnvironment('API_URL');
-
+  // // رابط كامل (مثل ngrok). إذا انعطى، بيُستعمل بدل HOST و PORT
+  // static const String _apiUrl = String.fromEnvironment('API_URL');
+  static const String _apiUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'https://zipping-syrup-monetize.ngrok-free.dev/api',
+  );
   static const String baseUrl =
       _apiUrl != '' ? _apiUrl : 'http://$serverHost:$serverPort/api';
 
@@ -44,14 +47,11 @@ class ApiConstants {
   static const String favorites = '/favorites';
   static const String favoritesToggle = '/favorites/toggle';
 
-  // TODO: غير موجودة بدليل الباك بعد
+   // الطلبات (مستعير)
   static const String orders = '/orders';
   static const String myOrders = '/orders/my';
-  static String orderStatus(int id) => '/orders/$id/status';
-  static const String adminOrders = '/admin/orders';
-  static String adminOrderPayment(int id) => '/admin/orders/$id/payment';
+
+  // الإشعارات
   static const String notifications = '/notifications';
   static String notificationRead(int id) => '/notifications/$id/read';
-  static const String reportBorrowed = '/reports/borrowed-books';
-  static const String reportSummary = '/reports/orders-summary';
 }

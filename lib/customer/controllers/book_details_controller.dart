@@ -1,4 +1,5 @@
 import 'package:bookaholic/core/services/api_exception.dart';
+import 'package:bookaholic/customer/controllers/cart_controller.dart';
 import 'package:bookaholic/customer/services/book_service.dart';
 import 'package:get/get.dart';
 import '../../core/constants/app_strings.dart';
@@ -26,8 +27,12 @@ class BookDetailsController extends GetxController {
       // نبقي البيانات الحالية
     }
   }
-
+void addToCart() {
+  final b = book.value; // بدّلها حسب اسم متغير الكتاب عندك
+  if (b == null) return;
+  Get.find<CartController>().add(b);
+}
   // TODO(ربط): السلة واختيار موعد الإرجاع، وطلب «أعلمني عند التوفر»
-  void addToCart() => AppSnack.info(AppStrings.comingSoon.tr);
+
   void notifyMe() => AppSnack.info(AppStrings.comingSoon.tr);
 }
