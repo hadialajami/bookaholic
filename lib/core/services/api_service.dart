@@ -90,4 +90,12 @@ class ApiService extends GetxService {
     });
     return out;
   }
+    Future<ApiResponse> patch(String path, {Object? body}) async {
+    try {
+      final res = await _dio.patch(path, data: body);
+      return _check(res.data, res.statusCode);
+    } on DioException catch (e) {
+      throw _error(e);
+    }
+  }
 }

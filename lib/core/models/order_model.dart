@@ -5,6 +5,7 @@ class OrderModel {
   final int id;
   final int userId;
   final String? userName;
+  final String? userPhone;
   final String address;
   final String paymentInfo;
   final OrderStatus status;
@@ -15,7 +16,8 @@ class OrderModel {
   const OrderModel({
     required this.id,
     required this.userId,
-     required this.userName,
+    required this.userName,
+    this.userPhone,
     required this.address,
     required this.paymentInfo,
     required this.status,
@@ -46,16 +48,16 @@ class OrderModel {
       userId: int.tryParse(
               (j['user_id'] ?? (user is Map ? user['id'] : 0)).toString()) ??
           0,
-      userName: j['user_name']?.toString() ??
-          (user is Map ? user['full_name']?.toString() : null),
+      userName: user is Map ? user['fullName']?.toString() : null,
+      userPhone: user is Map ? user['phoneNu']?.toString() : null,
       address: j['address']?.toString() ?? '',
       paymentInfo: j['payment_info']?.toString() ?? '',
       status: OrderStatus.fromString(j['status']?.toString() ?? ''),
       paymentStatus:
           PaymentStatus.fromString(j['payment_status']?.toString() ?? ''),
-      createdAt: DateTime.parse(j['created_at'].toString()),
+      createdAt: DateTime.tryParse('${j['created_at']}') ?? DateTime.now(),
       items: ((j['items'] ?? []) as List)
-          .map((e) => OrderItemModel.fromJson(e as Map<String, dynamic>))
+          .map((e) => OrderItemModel.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList(),
     );
   }
@@ -65,6 +67,7 @@ class OrderModel {
         id: id,
         userId: userId,
         userName: userName,
+        userPhone: userPhone,
         address: address,
         paymentInfo: paymentInfo,
         status: status ?? this.status,

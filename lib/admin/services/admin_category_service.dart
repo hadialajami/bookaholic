@@ -26,6 +26,10 @@ class CategoryService {
         body: {'ArabicType': arabic, 'EnglishType': english});
   }
 
+  Future<void> delete(int id) async {
+    await _api.delete(ApiConstants.category(id));
+  }
+
   /// الباك ما بيرجّع عدد الكتب، فمنحسبه من قائمة الكتب
   static List<CategoryModel> withCounts(
       List<CategoryModel> cats, List<BookModel> books) {

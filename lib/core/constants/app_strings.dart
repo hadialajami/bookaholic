@@ -281,4 +281,35 @@ class AppStrings {
   static const String cartTotalBooks = 'cart_total_books';
   static const String cartConfirm = 'cart_confirm';
   static const String cartOrderDone = 'cart_order_done';
+
+  static const String nameEmpty = 'v_name_empty';
+  static const String nameNoText = 'v_name_no_text';
+  static const String authorEmpty = 'v_author_empty';
+  static const String authorDigits = 'v_author_digits';
+  static const String authorNoText = 'v_author_no_text';
+  static const String descEmpty = 'v_desc_empty';
+  static const String textTooShort = 'v_text_too_short';
+  static const String textTooLong = 'v_text_too_long';
+  static const String bookExists = 'v_book_exists';
+  static const String qtyEmpty = 'v_qty_empty';
+  static const String qtyNegative = 'v_qty_negative';
+  static const String qtyDecimal = 'v_qty_decimal';
+  static const String qtyNotNumber = 'v_qty_not_number';
+  static const String qtyTooLarge = 'v_qty_too_large';
+  static const String priceEmpty = 'v_price_empty';
+  static const String priceNegative = 'v_price_negative';
+  static const String priceZero = 'v_price_zero';
+  static const String priceComma = 'v_price_comma';
+  static const String priceNotNumber = 'v_price_not_number';
+  static const String priceTooLarge = 'v_price_too_large';
+  static const String catArEmpty = 'v_cat_ar_empty';
+  static const String catArOnly = 'v_cat_ar_only';
+  static const String catEnEmpty = 'v_cat_en_empty';
+  static const String catEnOnly = 'v_cat_en_only';
+  static const String phoneEmpty = 'v_phone_empty';
+  static const String phoneChars = 'v_phone_chars';
+  static const String phoneStart = 'v_phone_start';
+  static const String phoneShort = 'v_phone_short';
+  static const String phoneLong = 'v_phone_long';
+  static const String passEmpty = 'v_pass_empty';
 }

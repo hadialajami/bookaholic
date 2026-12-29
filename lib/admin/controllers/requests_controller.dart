@@ -4,14 +4,16 @@ import '../../core/constants/app_strings.dart';
 import '../../core/models/order_model.dart';
 import '../../core/utils/snackbar_helper.dart';
 import '../../core/widgets/confirm_dialog.dart';
-import '../data/admin_dummy_data.dart';
 import 'admin_shell_controller.dart';
+import '../../core/services/api_exception.dart';
+import '../services/request_service.dart';
+import 'dashboard_controller.dart';
 
 class AdminRequestsController extends GetxController {
   final RxList<OrderModel> orders = <OrderModel>[].obs;
   final RxBool isLoading = false.obs;
   final RxBool isSaving = false.obs;
-
+   final RequestService _service = RequestService();
   /// all | preparing | sent | delivered | unpaid | paid
   final RxString filter = 'all'.obs;
 
@@ -49,16 +51,17 @@ class AdminRequestsController extends GetxController {
     super.onInit();
     load();
   }
-
   Future<void> load() async {
     isLoading.value = true;
-    // TODO: استبدال البيانات الوهمية باستدعاء order_service لما يجهز المسار
-    await Future.delayed(const Duration(milliseconds: 300));
-    orders.assignAll(AdminDummyData.orders);
-    _syncBadge();
-    isLoading.value = false;
+    try {
+      orders.assignAll(await _service.getAll());
+      _syncBadge();
+    } on ApiException catch (e) {
+      AppSnack.err(e.message);
+    } finally {
+      isLoading.value = false;
+    }
   }
-
   void select(OrderModel o) => selectedId.value = o.id;
 
   /// شارة "طلبات الاستعارة" بالشريط الجانبي = عدد الطلبات قيد التحضير
@@ -99,14 +102,16 @@ class AdminRequestsController extends GetxController {
     if (!ok) return;
 
     isSaving.value = true;
-    try {
-      // TODO: استدعاء order_service. الباك هو اللي بيخصم المخزون مرة وحدة
-      await Future.delayed(const Duration(milliseconds: 300));
+        try {
+      await _service.setStatus(order.id, to.apiValue);
       _replace(order.copyWith(status: to));
       AppSnack.ok((toSent
               ? AppStrings.statusChangedStock
               : AppStrings.statusChanged)
           .trParams(params));
+      Get.find<DashboardController>().load();
+    } on ApiException catch (e) {
+      AppSnack.err(e.message);
     } finally {
       isSaving.value = false;
     }
@@ -123,12 +128,12 @@ class AdminRequestsController extends GetxController {
     );
     if (!ok) return;
 
-    isSaving.value = true;
-    try {
-      // TODO: استدعاء order_service
-      await Future.delayed(const Duration(milliseconds: 300));
+        try {
+      await _service.setPayment(order.id, PaymentStatus.paid.apiValue);
       _replace(order.copyWith(paymentStatus: PaymentStatus.paid));
       AppSnack.ok(AppStrings.paymentChanged.trParams({'id': '${order.id}'}));
+    } on ApiException catch (e) {
+      AppSnack.err(e.message);
     } finally {
       isSaving.value = false;
     }

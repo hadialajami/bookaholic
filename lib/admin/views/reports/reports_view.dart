@@ -41,8 +41,7 @@ class ReportsView extends GetView<AdminReportsController> {
                 ),
                 Expanded(
                   child: _chartCard(AppStrings.ordersChart.tr,
-                      controller.ordersCount.toList(),
-                      const Color(0xFF8B5A4B)),
+                      controller.ordersCount.toList(), const Color(0xFF8B5A4B)),
                 ),
               ],
             ),
@@ -116,7 +115,7 @@ class ReportsView extends GetView<AdminReportsController> {
               label: AppStrings.exportPdf.tr,
               icon: Icons.download_rounded,
               outlined: true,
-              onPressed: controller.exportPdf,
+              onPressed: null, // تصدير PDF معطّل مؤقتاً
             ),
           ),
         ],
@@ -147,8 +146,6 @@ class ReportsView extends GetView<AdminReportsController> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(title, style: AppTextStyles.title),
-            Text(AppStrings.sampleData.tr,
-                style: AppTextStyles.muted.copyWith(fontSize: 12)),
             const SizedBox(height: 16),
             SimpleBarChart(points: points, color: color),
           ],

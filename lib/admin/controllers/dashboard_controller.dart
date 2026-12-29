@@ -7,7 +7,8 @@ import '../../core/models/category_model.dart';
 import '../../core/models/order_model.dart';
 import '../../core/services/api_exception.dart';
 import '../../core/utils/snackbar_helper.dart';
-import '../data/admin_dummy_data.dart';
+import '../services/request_service.dart';
+import 'admin_shell_controller.dart';
 
 class DashboardController extends GetxController {
   final BookService _bookService = BookService();
@@ -40,9 +41,8 @@ class DashboardController extends GetxController {
       final c = await _categoryService.getAll();
       books.assignAll(b);
       categories.assignAll(CategoryService.withCounts(c, b));
-
-      // TODO: الطلبات وهمية لحد ما يبعت المطور التاني مسارات الطلبات
-      orders.assignAll(AdminDummyData.orders);
+      orders.assignAll(await RequestService().getAll());
+      Get.find<AdminShellController>().pendingCount.value = newOrders;
     } on ApiException catch (e) {
       AppSnack.err(e.message);
     } finally {

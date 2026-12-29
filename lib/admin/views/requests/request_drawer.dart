@@ -84,13 +84,13 @@ class RequestDrawer extends GetView<AdminRequestsController> {
       );
 
   // ===== معلومات المستعير =====
-  // TODO: رقم الهاتف، لما نعرف شكل رد الطلبات من الباك
   Widget _borrowerCard(OrderModel o) => AdminCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _title(AppStrings.borrowerInfo.tr),
             _kv(AppStrings.borrowerName.tr, o.userName ?? '-'),
+            _kv(AppStrings.colPhone.tr, o.userPhone ?? '-'),
             _kv(AppStrings.deliveryAddress.tr,
                 o.address.isEmpty ? '-' : o.address),
           ],
@@ -136,7 +136,8 @@ class RequestDrawer extends GetView<AdminRequestsController> {
                         ],
                       ),
                     ),
-                    Text('\$${(item.price * item.quantity).toStringAsFixed(2)}',
+                    Text(
+                        '\$${(item.price * item.quantity).toStringAsFixed(2)}',
                         style: AppTextStyles.body
                             .copyWith(fontWeight: FontWeight.w700)),
                   ],

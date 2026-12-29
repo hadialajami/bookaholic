@@ -1,90 +1,95 @@
 import 'package:get/get.dart';
+import '../../core/constants/api_constants.dart';
 import '../../core/constants/app_enums.dart';
 import '../../core/constants/app_strings.dart';
+import '../../core/services/api_exception.dart';
+import '../../core/services/api_service.dart';
 import '../../core/utils/date_utils.dart';
 import '../../core/utils/snackbar_helper.dart';
-import '../data/admin_dummy_data.dart';
 import '../models/report_model.dart';
 
 class AdminReportsController extends GetxController {
-  /// الفترة بالأيام: 30 | 90 | 180
   final RxInt days = 90.obs;
-
   final RxList<ReportPoint> borrowed = <ReportPoint>[].obs;
   final RxList<ReportPoint> ordersCount = <ReportPoint>[].obs;
   final RxList<ReportPoint> topBooks = <ReportPoint>[].obs;
-
-  // أرقام وهمية لكل فترة (لحد ما يجهز مسار التقارير)
-  static const _borrowed = {
-    30: [12, 18, 15, 22],
-    90: [41, 58, 67],
-    180: [30, 36, 44, 41, 58, 67],
-  };
-  static const _orders = {
-    30: [8, 11, 9, 14],
-    90: [26, 35, 40],
-    180: [20, 24, 27, 26, 35, 40],
-  };
+  final RxList<ReportPoint> _status = <ReportPoint>[].obs;
+  List<ReportPoint> get byStatus => _status.toList();
 
   @override
   void onInit() {
     super.onInit();
-    _build();
+    load();
   }
 
   void setPeriod(int d) {
     days.value = d;
-    _build();
+    load();
   }
 
-  void exportPdf() {
-    // TODO: pdf + printing
-    AppSnack.info(AppStrings.exportSoon.tr);
-  }
+  void exportPdf() => AppSnack.info(AppStrings.exportSoon.tr);
 
-  /// الطلبات حسب الحالة، من الطلبات الوهمية
-  List<ReportPoint> get byStatus => OrderStatus.values
-      .map((s) => ReportPoint(
-            s.label,
-            AdminDummyData.orders.where((o) => o.status == s).length,
-          ))
-      .toList();
-
-  List<String> _labels(int d) {
-    final now = DateTime.now();
+  List<(String, DateTime, DateTime)> _buckets(int d) {
+    final t = DateHelper.today;
     if (d == 30) {
-      // 4 أسابيع: تاريخ بداية كل أسبوع
       return List.generate(4, (i) {
-        final start = now.subtract(Duration(days: 28 - i * 7));
-        return DateHelper.format(start).substring(0, 5);
+        final from = DateTime(t.year, t.month, t.day - 27 + i * 7);
+        final to = DateTime(from.year, from.month, from.day + 6);
+        return (DateHelper.format(from).substring(0, 5), from, to);
       });
     }
-    final months = d == 90 ? 3 : 6;
-    return List.generate(months, (i) {
-      final m = DateTime(now.year, now.month - (months - 1 - i));
-      return '${m.month.toString().padLeft(2, '0')}/${m.year}';
+    final n = d == 90 ? 3 : 6;
+    return List.generate(n, (i) {
+      final from = DateTime(t.year, t.month - (n - 1 - i));
+      final to = DateTime(from.year, from.month + 1, 0);
+      return ('${from.month}/${from.year}', from, to);
     });
   }
 
-  void _build() {
-    final labels = _labels(days.value);
-    final b = _borrowed[days.value]!;
-    final o = _orders[days.value]!;
+  Future<Map<String, dynamic>> _get(String path, DateTime a, DateTime b) async {
+    final res = await Get.find<ApiService>().get(path,
+        query: {'from': DateHelper.toApi(a), 'to': DateHelper.toApi(b)});
+    return res.map;
+  }
 
-    borrowed.assignAll([
-      for (var i = 0; i < labels.length; i++) ReportPoint(labels[i], b[i]),
-    ]);
-    ordersCount.assignAll([
-      for (var i = 0; i < labels.length; i++) ReportPoint(labels[i], o[i]),
-    ]);
+  int _int(dynamic v) => int.tryParse('$v') ?? 0;
 
-    // TODO: من مسار التقارير لما يجهز
-    topBooks.assignAll(const [
-      ReportPoint('مئة عام من العزلة', 58),
-      ReportPoint('الأسود يليق بك', 47),
-      ReportPoint('Clean Code', 42),
-      ReportPoint('العاقل', 36),
-      ReportPoint('Flutter in Action', 31),
-    ]);
+  Future<void> load() async {
+    final d = days.value;
+    final buckets = _buckets(d);
+    final from = buckets.first.$2, to = buckets.last.$3;
+    try {
+      final b = await Future.wait(
+          buckets.map((x) => _get(ApiConstants.reportBorrowed, x.$2, x.$3)));
+      final o = await Future.wait(
+          buckets.map((x) => _get(ApiConstants.reportOrders, x.$2, x.$3)));
+      final top = await _get(ApiConstants.reportBorrowed, from, to);
+      final sum = await _get(ApiConstants.reportOrders, from, to);
+      if (d != days.value) return; // تغيّرت الفترة أثناء التحميل
+
+      borrowed.assignAll([
+        for (var i = 0; i < buckets.length; i++)
+          ReportPoint(
+              buckets[i].$1,
+              ((b[i]['books'] ?? []) as List)
+                  .fold<int>(0, (s, e) => s + _int(e['total_borrowed']))),
+      ]);
+      ordersCount.assignAll([
+        for (var i = 0; i < buckets.length; i++)
+          ReportPoint(buckets[i].$1, _int(o[i]['total_orders'])),
+      ]);
+      final books = [
+        for (final e in (top['books'] ?? []) as List)
+          ReportPoint('${e['bookName']}', _int(e['total_borrowed'])),
+      ]..sort((x, y) => y.value.compareTo(x.value));
+      topBooks.assignAll(books.take(5));
+      final st = sum['by_status'];
+      _status.assignAll([
+        for (final s in OrderStatus.values)
+          ReportPoint(s.label, _int(st is Map ? st[s.apiValue] : 0)),
+      ]);
+    } on ApiException catch (e) {
+      AppSnack.err(e.message);
+    }
   }
 }

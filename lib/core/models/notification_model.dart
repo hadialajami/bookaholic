@@ -25,7 +25,7 @@ class NotificationModel {
         body: j['body']?.toString() ?? j['message']?.toString() ?? '',
         type: j['type']?.toString() ?? '',
         isRead: j['is_read'] == true || j['is_read'] == 1,
-        createdAt: DateTime.parse(j['created_at'].toString()),
+        createdAt: DateTime.tryParse('${j['created_at']}') ?? DateTime.now(),      
       );
 
   // لما المستخدم يفتح الإشعار نعمل نسخة جديدة مقروءة

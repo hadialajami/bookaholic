@@ -96,30 +96,26 @@ class AdminBooksController extends GetxController {
       if (msg != null) e[key] = msg;
     }
 
-    add('name',
-        Validators.required(nameCtrl.text, messageKey: AppStrings.bookNameRequired));
-    add('author',
-        Validators.required(authorCtrl.text, messageKey: AppStrings.authorRequired));
+    add('name', Validators.bookName(nameCtrl.text));
+    add('author', Validators.author(authorCtrl.text));
+    // منع تكرار نفس الكتاب لنفس المؤلف
+    String norm(String v) => v.trim().toLowerCase();
+    final duplicate = all.any((b) =>
+        b.id != editing?.id &&
+        norm(b.title) == norm(nameCtrl.text) &&
+        norm(b.author) == norm(authorCtrl.text));
+    if (!e.containsKey('name') && duplicate) {
+      e['name'] = AppStrings.bookExists.tr;
+    }
     if (formCategoryId.value == null) {
       e['category'] = AppStrings.categoryRequired.tr;
     }
     add('qty', Validators.positiveInt(qtyCtrl.text));
     add('price', Validators.positiveNumber(priceCtrl.text));
-    add('desc',
-        Validators.required(descCtrl.text, messageKey: AppStrings.descriptionRequired));
+    add('desc', Validators.description(descCtrl.text));
 
     errors.assignAll(e);
     return e.isEmpty;
-  }
-
-  // يحوّل الأرقام العربية (٠١٢) لأرقام عادية قبل التحويل لرقم
-  String _digits(String s) {
-    const ar = '٠١٢٣٤٥٦٧٨٩';
-    var out = s.trim();
-    for (var i = 0; i < ar.length; i++) {
-      out = out.replaceAll(ar[i], '$i');
-    }
-    return out;
   }
 
   Future<void> save() async {
@@ -132,8 +128,8 @@ class AdminBooksController extends GetxController {
         'bookName': nameCtrl.text.trim(),
         'bookType': formCategoryId.value,
         'author': authorCtrl.text.trim(),
-        'quantity': int.parse(_digits(qtyCtrl.text)),
-        'price': double.parse(_digits(priceCtrl.text)),
+        'quantity': int.parse(Validators.toLatinNumber(qtyCtrl.text)),
+        'price': double.parse(Validators.toLatinNumber(priceCtrl.text)),
         'details': descCtrl.text.trim(),
       };
 

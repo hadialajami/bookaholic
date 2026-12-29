@@ -7,6 +7,7 @@ import '../../core/models/category_model.dart';
 import '../../core/services/api_exception.dart';
 import '../../core/utils/snackbar_helper.dart';
 import '../../core/utils/validators.dart';
+import '../../core/widgets/confirm_dialog.dart';
 
 class AdminCategoriesController extends GetxController {
   final CategoryService _service = CategoryService();
@@ -56,8 +57,8 @@ class AdminCategoriesController extends GetxController {
   Future<void> save() async {
     if (_saving) return;
 
-    arError.value = Validators.required(arCtrl.text);
-    enError.value = Validators.required(enCtrl.text);
+    arError.value = Validators.categoryArabic(arCtrl.text);
+    enError.value = Validators.categoryEnglish(enCtrl.text);
     if (arError.value != null || enError.value != null) return;
 
     final ar = arCtrl.text.trim();
@@ -93,6 +94,28 @@ class AdminCategoriesController extends GetxController {
       }
     } finally {
       _saving = false;
+    }
+  }
+
+  Future<void> delete(CategoryModel cat) async {
+    if ((cat.booksCount ?? 0) > 0) {
+      AppSnack.err(AppStrings.categoryHasBooks.tr);
+      return;
+    }
+    final ok = await AppDialog.confirm(
+      title: AppStrings.deleteCategoryTitle.tr,
+      text: AppStrings.deleteCategoryText.tr,
+      okLabel: AppStrings.delete.tr,
+      danger: true,
+    );
+    if (!ok) return;
+
+    try {
+      await _service.delete(cat.id);
+      items.removeWhere((c) => c.id == cat.id);
+      AppSnack.ok(AppStrings.categoryDeleted.tr);
+    } on ApiException catch (e) {
+      AppSnack.err(e.message);
     }
   }
 

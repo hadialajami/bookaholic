@@ -3,9 +3,8 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_text_styles.dart';
-import '../../../core/utils/date_utils.dart';
+import '../../../core/models/notification_model.dart';
 import '../../controllers/admin_notifications_controller.dart';
-import '../../models/admin_notification_model.dart';
 
 /// يفتح قائمة الإشعارات تحت الجرس
 void showNotificationsDropdown() {
@@ -67,8 +66,7 @@ class NotificationDropdown extends GetView<AdminNotificationsController> {
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(AppStrings.noNotifications.tr,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.muted),
+                      textAlign: TextAlign.center, style: AppTextStyles.muted),
                 )
               else
                 ConstrainedBox(
@@ -85,35 +83,36 @@ class NotificationDropdown extends GetView<AdminNotificationsController> {
     );
   }
 
-  Widget _item(AdminNotificationModel n) {
-    final (icon, bg, fg) = _style(n.type);
-
+  Widget _item(NotificationModel n) {
     return InkWell(
       onTap: () => controller.markRead(n.id),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         // غير المقروء بيتظلل
-        color: n.isRead ? Colors.transparent : AppColors.sand.withValues(alpha: 0.45),
+        color: n.isRead
+            ? Colors.transparent
+            : AppColors.sand.withValues(alpha: 0.45),
         child: Row(
           children: [
             Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: bg,
+                color: AppColors.burgundy,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: fg, size: 20),
+              child: const Icon(Icons.receipt_long_outlined,
+                  color: AppColors.cream, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(_title(n),
+                  Text(n.title,
                       style: AppTextStyles.body
                           .copyWith(fontWeight: FontWeight.w700)),
-                  Text(_body(n), style: AppTextStyles.muted),
+                  Text(n.body, style: AppTextStyles.muted),
                 ],
               ),
             ),
@@ -121,45 +120,5 @@ class NotificationDropdown extends GetView<AdminNotificationsController> {
         ),
       ),
     );
-  }
-
-  (IconData, Color, Color) _style(AdminNotificationType t) {
-    switch (t) {
-      case AdminNotificationType.newOrder:
-        return (Icons.receipt_long_outlined, AppColors.burgundy, AppColors.cream);
-      case AdminNotificationType.outOfStock:
-        return (Icons.warning_amber_rounded, AppColors.unpaidBg, AppColors.error);
-      case AdminNotificationType.returnReminder:
-        return (Icons.schedule_rounded, AppColors.sand, AppColors.burgundy);
-    }
-  }
-
-  String _title(AdminNotificationModel n) {
-    switch (n.type) {
-      case AdminNotificationType.newOrder:
-        return AppStrings.notifNewOrder.trParams({'id': '${n.orderId}'});
-      case AdminNotificationType.outOfStock:
-        return AppStrings.notifOutOfStock.tr;
-      case AdminNotificationType.returnReminder:
-        return AppStrings.notifReturnSoon.tr;
-    }
-  }
-
-  String _body(AdminNotificationModel n) {
-    switch (n.type) {
-      case AdminNotificationType.newOrder:
-        return AppStrings.notifFrom.trParams({
-          'name': n.borrower ?? '',
-          'n': '${n.booksCount ?? 0}',
-        });
-      case AdminNotificationType.outOfStock:
-        return AppStrings.notifOutOfStockBody
-            .trParams({'book': n.bookTitle ?? ''});
-      case AdminNotificationType.returnReminder:
-        return AppStrings.notifReturnBody.trParams({
-          'id': '${n.orderId}',
-          'date': n.date == null ? '' : DateHelper.format(n.date!),
-        });
-    }
   }
 }

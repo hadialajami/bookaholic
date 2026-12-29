@@ -54,4 +54,10 @@ class ApiConstants {
   // الإشعارات
   static const String notifications = '/notifications';
   static String notificationRead(int id) => '/notifications/$id/read';
+
+  static const String adminOrders = '/admin/orders';
+  static String adminOrderStatus(int id) => '/admin/orders/$id/status';
+  static String adminOrderPayment(int id) => '/admin/orders/$id/payment';
+  static const String reportBorrowed = '/reports/borrowed-books';
+  static const String reportOrders = '/reports/orders-summary';
 }

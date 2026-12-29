@@ -114,6 +114,13 @@ class CategoriesView extends GetView<AdminCategoriesController> {
             AppColors.burgundy,
             () => _openForm(c),
           ),
+          const SizedBox(width: 8),
+          _iconBtn(
+            Icons.delete_outline,
+            AppColors.error.withOpacity(0.15),
+            AppColors.error,
+            () => controller.delete(c),
+          ),
         ],
       ),
     );

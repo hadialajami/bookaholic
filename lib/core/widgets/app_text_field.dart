@@ -64,6 +64,7 @@ class _AppTextFieldState extends State<AppTextField> {
             hintText: widget.hint,
             hintStyle: AppTextStyles.muted,
             errorText: widget.errorText,
+            errorMaxLines: 3,
             errorStyle: AppTextStyles.muted
                 .copyWith(color: AppColors.error, fontWeight: FontWeight.w600),
             prefixIcon: widget.prefix == null
