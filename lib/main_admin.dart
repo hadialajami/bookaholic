@@ -2,9 +2,15 @@ import 'package:bookaholic/admin/services/admin_auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
+
 import 'admin/controllers/admin_categories_controller.dart';
+import 'admin/controllers/admin_notifications_controller.dart';
 import 'admin/controllers/admin_shell_controller.dart';
+import 'admin/controllers/books_controller.dart';
+import 'admin/controllers/customers_controller.dart';
 import 'admin/controllers/dashboard_controller.dart';
+import 'admin/controllers/reports_controller.dart';
+import 'admin/controllers/requests_controller.dart';
 import 'admin/routes/admin_pages.dart';
 import 'core/constants/app_routes.dart';
 import 'core/localization/app_translations.dart';
@@ -13,25 +19,22 @@ import 'core/services/api_service.dart';
 import 'core/services/dio_client.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
-import 'admin/controllers/books_controller.dart';
-import 'admin/controllers/requests_controller.dart';
-import 'admin/controllers/admin_notifications_controller.dart';
-import 'admin/controllers/customers_controller.dart';
-import 'admin/controllers/reports_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   
   final storage = await Get.putAsync(() => StorageService().init());
-Get.put(DioClient().init());
+  Get.put(DioClient().init());
   Get.put(ApiService());
   Get.put(AdminAuthService());
   Get.put(LocaleController());
-  
+
+  // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
   Get.put(AdminShellController());
 
   Get.put(AdminNotificationsController());
+
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => AdminCategoriesController());
   Get.lazyPut(() => AdminBooksController());
@@ -41,6 +44,7 @@ Get.put(DioClient().init());
 
   const preview = bool.fromEnvironment('PREVIEW');
   final isOwner = storage.hasSession && (storage.user?.isOwner ?? false);
+
   runApp(
     AdminApp(
       initialRoute: (isOwner || preview)
