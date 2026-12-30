@@ -1,6 +1,7 @@
 import 'package:bookaholic/customer/controllers/shell_controller.dart';
 import 'package:bookaholic/customer/views/categories/categories_view.dart'; // ← ملف الزبون
 import 'package:bookaholic/customer/views/home/home_view.dart';
+import 'package:bookaholic/customer/views/orders/orders_view.dart';
 import 'package:bookaholic/customer/views/profile/profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,7 +21,7 @@ class MainShellView extends StatefulWidget {
 class _MainShellViewState extends State<MainShellView> {
   final ShellController shell = Get.put(ShellController());
 
-  // بالترتيب: رئيسية، تصنيفات، مفضلة، طلباتي، حسابي
+  
   static const _items = [
     (Icons.home_outlined, Icons.home_rounded, AppStrings.navHome),
     (Icons.grid_view_outlined, Icons.grid_view_rounded, AppStrings.navCategories),
@@ -37,10 +38,10 @@ class _MainShellViewState extends State<MainShellView> {
             index: shell.index.value,
             children: [
               const HomeView(),
-              // TODO: تُستبدل بالشاشات الحقيقية لما نبنيها
+            
                        const CategoriesView(),
               _soon(Icons.favorite_border_rounded, AppStrings.navFavorites),
-              _soon(Icons.receipt_long_outlined, AppStrings.navOrders),
+            const OrdersView(),
             const AccountView(), 
             ],
           )),

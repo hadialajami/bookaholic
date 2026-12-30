@@ -5,7 +5,7 @@ import '../../core/utils/snackbar_helper.dart';
 import '../data/dummy_data.dart';
 
 
-/// المفضلة المشتركة بين الرئيسية وكتب التصنيف والبحث والتفاصيل
+
 class FavoritesController extends GetxController {
   final favoriteIds = <int>{}.obs;
 

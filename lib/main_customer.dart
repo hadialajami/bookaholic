@@ -1,6 +1,6 @@
 import 'package:bookaholic/customer/controllers/cart_controller.dart';
-import 'package:bookaholic/customer/controllers/category_controller.dart';
 import 'package:bookaholic/customer/controllers/favorites_controller.dart';
+import 'package:bookaholic/customer/controllers/orders_controller.dart';
 import 'package:bookaholic/customer/controllers/profile_controller.dart';
 import 'package:bookaholic/customer/services/auth_service.dart';
 import 'package:bookaholic/customer/services/book_service.dart';
@@ -44,6 +44,7 @@ Get.put(CustomerOrderService());
   Get.lazyPut<CartController>(() => CartController(), fenix: true);
   Get.lazyPut(() => AccountController(), fenix: true);
   Get.lazyPut(() => CartController(), fenix: true);
+  Get.lazyPut(() => OrdersController(), fenix: true);
   runApp(const CustomerApp());
 }
 

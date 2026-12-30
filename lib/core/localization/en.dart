@@ -250,4 +250,9 @@ const Map<String, String> en = {
   AppStrings.cartTotalBooks: 'Books',
   AppStrings.cartConfirm: 'Confirm order',
   AppStrings.cartOrderDone: 'Your order has been sent',
+
+    AppStrings.ordersTitle: 'My orders',
+  AppStrings.ordersEmpty: 'No orders yet',
+  AppStrings.ordersEmptyHint: 'Your borrow orders will appear here',
+  AppStrings.ordersTrack: 'Order tracking',
 };

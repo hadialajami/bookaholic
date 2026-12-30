@@ -22,15 +22,15 @@ import 'admin/controllers/reports_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // الخدمات المشتركة: الترتيب مهم (ApiService بيحتاج DioClient)
+  
   final storage = await Get.putAsync(() => StorageService().init());
 Get.put(DioClient().init());
   Get.put(ApiService());
   Get.put(AdminAuthService());
   Get.put(LocaleController());
-    // كنترولرات المدير (لاحقاً بتنتقل لـ Binding)
+  
   Get.put(AdminShellController());
-  // الإشعارات بعد الشل، لأنو بيحدّث شارة الجرس
+
   Get.put(AdminNotificationsController());
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => AdminCategoriesController());
@@ -38,9 +38,7 @@ Get.put(DioClient().init());
   Get.lazyPut(() => AdminRequestsController());
   Get.lazyPut(() => AdminCustomersController());
   Get.lazyPut(() => AdminReportsController());
-  // وضع المعاينة بدون سيرفر: --dart-define=PREVIEW=true
 
-  // وضع المعاينة بدون سيرفر: --dart-define=PREVIEW=true
   const preview = bool.fromEnvironment('PREVIEW');
   final isOwner = storage.hasSession && (storage.user?.isOwner ?? false);
   runApp(

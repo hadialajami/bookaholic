@@ -245,4 +245,9 @@ const Map<String, String> ar = {
   AppStrings.cartTotalBooks: 'عدد الكتب',
   AppStrings.cartConfirm: 'تأكيد الطلب',
   AppStrings.cartOrderDone: 'تم إرسال طلبك بنجاح',
+
+    AppStrings.ordersTitle: 'طلباتي',
+  AppStrings.ordersEmpty: 'ما عندك طلبات بعد',
+  AppStrings.ordersEmptyHint: 'طلبات الاستعارة اللي بتعملها رح تظهر هون',
+  AppStrings.ordersTrack: 'تتبع الطلب',
 };

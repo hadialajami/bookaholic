@@ -41,7 +41,14 @@ Future<void> load({bool silent = false}) async {
 
   try {
     if (kUseDummyData) {
-      // ← خلّي هون كود الـ dummy الحالي عندك بدون تغيير
+
+
+  categories.assignAll(DummyData.categories);
+
+  final books = DummyData.books;
+  featured.value = books.isEmpty ? null : books.first;
+  popular.assignAll(books);
+
       return;
     }
 

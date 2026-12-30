@@ -281,4 +281,8 @@ class AppStrings {
   static const String cartTotalBooks = 'cart_total_books';
   static const String cartConfirm = 'cart_confirm';
   static const String cartOrderDone = 'cart_order_done';
+    static const String ordersTitle = 'orders_title';
+  static const String ordersEmpty = 'orders_empty';
+  static const String ordersEmptyHint = 'orders_empty_hint';
+  static const String ordersTrack = 'orders_track';
 }

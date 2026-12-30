@@ -15,7 +15,7 @@ class BookDetailsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // نعرض الكتاب الممرَّر فوراً، ثم نحدّث الكمية من الباك بصمت
+    
     if (!kUseDummyData) _refresh();
   }
 
@@ -24,15 +24,15 @@ class BookDetailsController extends GetxController {
       book.value =
           await Get.find<CustomerBookService>().fetchBook(book.value.id);
     } on ApiException catch (_) {
-      // نبقي البيانات الحالية
+     
     }
   }
 void addToCart() {
-  final b = book.value; // بدّلها حسب اسم متغير الكتاب عندك
+  final b = book.value; 
   if (b == null) return;
   Get.find<CartController>().add(b);
 }
-  // TODO(ربط): السلة واختيار موعد الإرجاع، وطلب «أعلمني عند التوفر»
+
 
   void notifyMe() => AppSnack.info(AppStrings.comingSoon.tr);
 }

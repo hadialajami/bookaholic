@@ -104,7 +104,7 @@ class AccountView extends StatelessWidget {
   }
 }
 
-// ───────── بطاقة بيانات المستخدم ─────────
+
 class _ProfileCard extends StatelessWidget {
   final UserModel user;
   const _ProfileCard({required this.user});
@@ -157,7 +157,7 @@ class _ProfileCard extends StatelessWidget {
   }
 }
 
-// ───────── صف خيار ─────────
+
 class _Tile extends StatelessWidget {
   final IconData icon;
   final String label;
