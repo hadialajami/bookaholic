@@ -14,7 +14,7 @@ class OrderItemModel {
     required this.dateReturn,
     required this.price,
   });
-
+double get subtotal => quantity * price;
   factory OrderItemModel.fromJson(Map<String, dynamic> j) {
     final book = j['book'];
     return OrderItemModel(

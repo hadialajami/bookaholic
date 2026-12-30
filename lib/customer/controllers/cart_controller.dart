@@ -1,4 +1,5 @@
 import 'package:bookaholic/core/services/api_exception.dart';
+import 'package:bookaholic/customer/controllers/orders_controller.dart';
 import 'package:bookaholic/customer/services/order_service.dart';
 import 'package:get/get.dart';
 import '../../core/models/book_model.dart';
@@ -14,7 +15,7 @@ class CartController extends GetxController {
   static const String paymentInfo = 'cash on delivery';
 
   final items = <CartItem>[].obs;
-  final count = 0.obs; // مجموع الكتب (للشارة على أيقونة السلة)
+  final count = 0.obs; 
   final sending = false.obs;
   final addressError = RxnString();
 
@@ -90,7 +91,11 @@ class CartController extends GetxController {
 
     sending.value = true;
     try {
-      if (!kUseDummyData) {
+      if (kUseDummyData) {
+        if (Get.isRegistered<OrdersController>()) {
+          Get.find<OrdersController>().addDummy(address.trim(), items.toList());
+        }
+      } else {
         await _service.createOrder(
           address: address.trim(),
           paymentInfo: paymentInfo,
@@ -98,14 +103,15 @@ class CartController extends GetxController {
         );
       }
       items.clear();
+      items.clear();
 
-      Get.back(); // نسكّر السلة
+      Get.back(); 
       if (Get.isRegistered<ShellController>()) {
-        Get.find<ShellController>().index.value = 3; // تبويب طلباتي
+        Get.find<ShellController>().index.value = 3; 
       }
       AppSnack.info(AppStrings.cartOrderDone.tr);
     } on ApiException catch (e) {
-      // مثلاً 422: الكمية غير كافية، الرسالة جاهزة من الباك
+   
       AppSnack.info(e.message);
     } finally {
       sending.value = false;

@@ -11,7 +11,7 @@ import '../../core/utils/debouncer.dart';
 import '../data/dummy_data.dart';
 
 
-/// (اسمه BookSearchController لأن SearchController موجود بفلاتر نفسه)
+
 class BookSearchController extends GetxController {
   static const _recentKey = 'recent_searches';
 
@@ -23,7 +23,7 @@ class BookSearchController extends GetxController {
   final errorMsg = RxnString();
   final results = <BookModel>[].obs;
   final categories = <CategoryModel>[].obs;
-  final selectedCategoryId = 0.obs; // 0 = الكل
+  final selectedCategoryId = 0.obs; 
   final recent = <String>[].obs;
 
   bool get hasQuery => query.value.trim().isNotEmpty;
@@ -53,7 +53,7 @@ class BookSearchController extends GetxController {
           ? DummyData.categories
           : await Get.find<CustomerCategoryService>().fetchCategories());
     } on ApiException catch (_) {
-      // التصنيفات اختيارية هون، لا نعرض خطأ
+
     }
   }
 
@@ -107,7 +107,7 @@ class BookSearchController extends GetxController {
       } else {
         found = await Get.find<CustomerBookService>().search(q);
       }
-      // تجاهل نتيجة قديمة إذا تغيّر النص أثناء الانتظار
+  
       if (q != query.value.trim()) return;
       results.assignAll(found);
     }  on ApiException catch (e) {

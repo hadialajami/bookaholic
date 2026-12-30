@@ -18,7 +18,6 @@ import '../../controllers/home_controller.dart';
 import '../../controllers/shell_controller.dart';
 
 
-/// محتوى تبويب الرئيسية (بدون Scaffold، لأن الـ Scaffold في MainShellView)
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
@@ -120,7 +119,7 @@ Widget build(BuildContext context) {
           ],
         ),
         const SizedBox(width: 8),
-        // السلة مع عدد العناصر
+   
      SquareButton(
   icon: Icons.shopping_bag_outlined,
   badge: cart.count.value,
@@ -130,7 +129,7 @@ Widget build(BuildContext context) {
     );
   }
 
-  // ===== شريط البحث (للضغط، يفتح شاشة البحث) =====
+
   Widget _searchBar() {
     return InkWell(
       borderRadius: BorderRadius.circular(30),
@@ -162,7 +161,7 @@ Widget build(BuildContext context) {
     );
   }
 
-  // ===== كتاب الأسبوع =====
+
   Widget _featuredCard(BookModel book) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -292,7 +291,7 @@ Widget build(BuildContext context) {
     );
   }
 
-  // ===== الأكثر استعارة (قائمة أفقية) =====
+
   Widget _popularRow() {
     return SizedBox(
       height: 290,

@@ -79,6 +79,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Get.putAsync(() => StorageService().init());
 
+
   // الترتيب مهم: ApiService يحتاج DioClient
   Get.put(DioClient().init(), permanent: true);
   Get.put(ApiService(), permanent: true);
@@ -90,6 +91,7 @@ Future<void> main() async {
   }
 
   runApp(const AdminApp(initialRoute: AppRoutes.adminLogin));
+
 }
 
 class AdminApp extends StatelessWidget {

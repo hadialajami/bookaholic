@@ -20,7 +20,7 @@ class AuthController extends GetxController {
   final passError = RxnString();
   final otpError = RxnString();
 
-  // الرقم الذي ينتظر التأكيد، والرمز الذي وصل (لعرضه بشاشة التأكيد)
+
   String pendingPhone = '';
   final otpHint = RxnString();
 
@@ -31,7 +31,7 @@ class AuthController extends GetxController {
     otpError.value = null;
   }
 
-  // ===== دخول =====
+  
   Future<void> login(String phone, String passcode) async {
     clearErrors();
     phoneError.value = Validators.phone(phone);
@@ -44,7 +44,7 @@ class AuthController extends GetxController {
     });
   }
 
-  // ===== تسجيل: ينتهي بشاشة التأكيد، بدون توكن =====
+
   Future<void> register(
       String name, String phone, String passcode, String confirm) async {
     clearErrors();
@@ -65,12 +65,12 @@ class AuthController extends GetxController {
  
 
       Get.toNamed(AppRoutes.otp);
-      // الرمز يُعرض كإشعار داخل التطبيق حسب الباك
+    
          InAppNotification.showOtp(result.otp);
     });
   }
 
-  // ===== تأكيد الرمز =====
+  
   Future<void> verify(String otp) async {
     clearErrors();
     otpError.value = Validators.otp(otp);
@@ -83,31 +83,30 @@ class AuthController extends GetxController {
       _goHome(user);
     } on ApiException catch (e) {
       if (e.isConflict) {
-        // الحساب مفعّل مسبقاً: لا حاجة للرمز، يسجّل دخول
+       
         AppSnack.info(AppStrings.accountActive.tr);
         Get.offAllNamed(AppRoutes.login);
       } else if (e.isValidation) {
-        otpError.value = e.fieldError('otp') ?? e.message; // رمز غلط
+        otpError.value = e.fieldError('otp') ?? e.message; 
       } else {
-        AppSnack.err(e.message); // 404 رقم غير موجود، أو خطأ اتصال
+        AppSnack.err(e.message); 
       }
     } finally {
       loading.value = false;
     }
   }
 
-  // ===== خروج =====
   Future<void> logout() async {
     await _service.logout();
     Get.offAllNamed(AppRoutes.login);
   }
 
   void _goHome(UserModel user) {
-    // الواجهة حسب الدور: owner للمدير، customer للزبون
+  
     Get.offAllNamed(user.isOwner ? AppRoutes.adminDashboard : AppRoutes.home);
   }
 
-  // ينفّذ العملية مع loading ويحوّل ApiException إلى أخطاء الشاشة
+
   Future<void> _run(Future<void> Function() action) async {
     loading.value = true;
     try {
@@ -118,7 +117,7 @@ class AuthController extends GetxController {
         phoneError.value = e.fieldError('phoneNu');
         passError.value = e.fieldError('passcode');
       }
-      // 403 (حساب غير مؤكد) وغيره: الرسالة من الباك بلغة الهيدر
+     
       AppSnack.err(e.message);
     } finally {
       loading.value = false;

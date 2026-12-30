@@ -312,4 +312,10 @@ class AppStrings {
   static const String phoneShort = 'v_phone_short';
   static const String phoneLong = 'v_phone_long';
   static const String passEmpty = 'v_pass_empty';
+
+    static const String ordersTitle = 'orders_title';
+  static const String ordersEmpty = 'orders_empty';
+  static const String ordersEmptyHint = 'orders_empty_hint';
+  static const String ordersTrack = 'orders_track';
+
 }

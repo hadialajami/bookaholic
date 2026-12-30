@@ -276,4 +276,8 @@ const Map<String, String> ar = {
   AppStrings.phoneShort: 'رقم الهاتف ناقص، يجب أن يتكوّن من 10 أرقام',
   AppStrings.phoneLong: 'رقم الهاتف زائد، يجب أن يتكوّن من 10 أرقام',
   AppStrings.passEmpty: 'كلمة المرور فارغة',
+    AppStrings.ordersTitle: 'طلباتي',
+  AppStrings.ordersEmpty: 'ما عندك طلبات بعد',
+  AppStrings.ordersEmptyHint: 'طلبات الاستعارة اللي بتعملها رح تظهر هون',
+  AppStrings.ordersTrack: 'تتبع الطلب',
 };

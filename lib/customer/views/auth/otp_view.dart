@@ -93,7 +93,7 @@ class _OtpViewState extends State<OtpView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // زر الرجوع
+         
                   InkWell(
                     borderRadius: BorderRadius.circular(14),
                     onTap: () => Get.back(),
@@ -111,7 +111,7 @@ class _OtpViewState extends State<OtpView> {
                   ),
                   const SizedBox(height: 20),
 
-                  // أيقونة الدرع
+           
                   Container(
                     width: 68,
                     height: 68,
@@ -135,7 +135,7 @@ class _OtpViewState extends State<OtpView> {
                             .copyWith(fontWeight: FontWeight.w800)),
                   ),
 
-                  // تنبيه: الرمز وصل كإشعار داخل التطبيق (حسب الباك)
+                 
                   Container(
                     margin: const EdgeInsets.only(top: 14),
                     padding: const EdgeInsets.symmetric(
@@ -164,7 +164,7 @@ class _OtpViewState extends State<OtpView> {
 
                   const SizedBox(height: 24),
 
-                  // خانات الرمز
+            
                   Obx(() {
                     final hasError = c.otpError.value != null;
                     return Column(
